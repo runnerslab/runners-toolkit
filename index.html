@@ -165,3 +165,103 @@ document.getElementById("result").style.display="block";
 </script>
 </body>
 </html>
+
+// RUNNER'S TOOLKIT - VMA CALCULATOR
+
+const vmaSection = document.createElement("section");
+vmaSection.className = "container";
+
+vmaSection.innerHTML = `
+<div class="calculator" id="vmaCalculator">
+<h3>⚡ VMA Calculator / Calculateur de VMA</h3>
+
+<p class="muted">
+Enter your distance covered in 6 minutes (meters).<br>
+Entrez la distance parcourue en 6 minutes (mètres).
+</p>
+
+<label>Distance (meters) / Distance (mètres)</label>
+<input type="number" id="vmaInput" placeholder="Example: 1400" min="1">
+
+<button class="calc-btn" id="vmaButton">
+Calculate VMA / Calculer la VMA
+</button>
+
+<div class="result" id="vmaResult">
+<h3>Your VMA / Votre VMA</h3>
+<strong id="vmaValue"></strong>
+<p>Equivalent pace / Allure équivalente</p>
+<strong id="vmaPace"></strong>
+
+<h4>Training Zones / Zones d'entraînement</h4>
+
+<div style="overflow-x:auto">
+<table class="zone-table">
+<thead>
+<tr>
+<th>Zone</th>
+<th>VMA %</th>
+<th>Speed km/h</th>
+<th>Pace min/km</th>
+</tr>
+</thead>
+<tbody id="vmaZones"></tbody>
+</table>
+</div>
+</div>
+</div>
+`;
+
+document.querySelector("footer").before(vmaSection);
+
+function calculateNewVMA() {
+const distance = Number(document.getElementById("vmaInput").value);
+
+if (!Number.isFinite(distance) || distance <= 0) {
+alert("Please enter a valid distance / Entrez une distance valide");
+return;
+}
+
+const vma = distance / 100;
+
+function pace(speed) {
+const seconds = Math.round(3600 / speed);
+const min = Math.floor(seconds / 60);
+const sec = seconds % 60;
+return min + ":" + String(sec).padStart(2, "0");
+}
+
+document.getElementById("vmaValue").textContent =
+vma.toFixed(2) + " km/h";
+
+document.getElementById("vmaPace").textContent =
+pace(vma) + " /km";
+
+const zones = [
+["Recovery", 60, 70],
+["Easy endurance", 70, 75],
+["Active endurance", 75, 80],
+["Threshold", 80, 85],
+["Intervals", 90, 100]
+];
+
+let html = "";
+
+zones.forEach(zone => {
+const slow = vma * zone[1] / 100;
+const fast = vma * zone[2] / 100;
+
+html += `
+<tr>
+<td>${zone[0]}</td>
+<td>${zone[1]}-${zone[2]}%</td>
+<td>${slow.toFixed(1)}-${fast.toFixed(1)}</td>
+<td>${pace(fast)}-${pace(slow)}</td>
+</tr>`;
+});
+
+document.getElementById("vmaZones").innerHTML = html;
+document.getElementById("vmaResult").style.display = "block";
+}
+
+document.getElementById("vmaButton").addEventListener("click", calculateNewVMA);

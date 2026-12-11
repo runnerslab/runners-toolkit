@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free running calculators and tools for runners. Calculate your running pace, speed and race times.">
+<title>Runner's Toolkit | Train Smarter. Run Stronger.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101820;color:#f4f7fa}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293640}
+.logo{font-size:21px;font-weight:bold;color:#b7f34a}
+nav button,.lang{background:transparent;color:white;border:1px solid #45515b;padding:9px 13px;border-radius:8px;cursor:pointer}
+.hero{text-align:center;padding:65px 18px 45px;background:linear-gradient(145deg,#172b32,#101820)}
+.tag{color:#b7f34a;font-size:13px;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(34px,7vw,55px);margin:18px 0}
+h1 span{color:#b7f34a}
+.hero p{color:#bac5cd;line-height:1.7;max-width:540px;margin:0 auto 25px}
+.cta{display:inline-block;background:#b7f34a;color:#101820;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:bold}
+.container{max-width:850px;margin:40px auto;padding:0 18px}
+.section-title{text-align:center;margin-bottom:25px}
+.section-title p,.muted{color:#aab7c1;line-height:1.6}
+.calculator{background:#1a2730;border:1px solid #35444e;padding:25px;border-radius:15px}
+.calculator h3{margin-top:0}
+label{display:block;margin:17px 0 8px;color:#cbd5dc;font-size:14px}
+input{width:100%;padding:13px;background:#101820;border:1px solid #45545e;border-radius:8px;color:white;font-size:17px}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.calc-btn{margin-top:22px;width:100%;padding:15px;background:#b7f34a;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+.result{display:none;margin-top:20px;padding:20px;background:#253a36;border-radius:10px;text-align:center}
+.result strong{display:block;color:#b7f34a;font-size:30px;margin:8px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.tool{padding:22px;background:#1a2730;border:1px solid #35444e;border-radius:12px}
+.tool h3{color:#b7f34a}
+footer{text-align:center;padding:30px;color:#94a3ad;border-top:1px solid #293640;margin-top:50px;font-size:13px}
+@media(max-width:500px){.tools{grid-template-columns:1fr}.calculator{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">RUNNER'S TOOLKIT</div>
+<button class="lang" onclick="toggleLang()">FR / EN</button>
+</header>
+
+<section class="hero">
+<div class="tag" id="tag">YOUR RUNNING COMPANION</div>
+<h1 id="title">Train Smarter.<br><span>Run Stronger.</span></h1>
+<p id="intro">Free running calculators and practical tools to help you improve your performance, prepare for races and reach your goals.</p>
+<a href="#calculator" class="cta" id="start">Explore Free Tools</a>
+</section>
+
+<main class="container">
+<div class="section-title">
+<h2 id="toolsTitle">Free Running Tools</h2>
+<p id="toolsDesc">Simple tools. Better training. Stronger runners.</p>
+</div>
+
+<div class="calculator" id="calculator">
+<h3 id="calcTitle">🏃 Running Pace Calculator</h3>
+<p class="muted" id="calcDesc">Enter your distance and finishing time.</p>
+
+<label id="distanceLabel">Distance (km)</label>
+<input type="number" id="distance" placeholder="Example: 10" min="0.01" step="any">
+
+<label id="timeLabel">Finishing time</label>
+<div class="time-grid">
+<input type="number" id="hours" placeholder="Hours" min="0">
+<input type="number" id="minutes" placeholder="Minutes" min="0" max="59">
+<input type="number" id="seconds" placeholder="Seconds" min="0" max="59">
+</div>
+
+<button class="calc-btn" onclick="calculate()" id="calcButton">Calculate My Pace</button>
+
+<div class="result" id="result">
+<div id="paceLabel">Your running pace</div>
+<strong id="pace">--:-- /km</strong>
+<div id="speedLabel">Average speed</div>
+<strong id="speed">-- km/h</strong>
+</div>
+</div>
+
+<div class="section-title" style="margin-top:55px">
+<h2 id="comingTitle">More Tools Coming Soon</h2>
+<p id="comingDesc">We are building useful tools for every runner.</p>
+</div>
+
+<div class="tools">
+<div class="tool">
+<h3>⚡ VMA Calculator</h3>
+<p class="muted" id="vmaDesc">Calculate your maximum aerobic speed.</p>
+</div>
+<div class="tool">
+<h3>🏅 Race Predictor</h3>
+<p class="muted" id="raceDesc">Estimate your future race times.</p>
+</div>
+<div class="tool">
+<h3>📍 Split Calculator</h3>
+<p class="muted" id="splitDesc">Plan your race pace and splits.</p>
+</div>
+<div class="tool">
+<h3>🥤 Fuel Calculator</h3>
+<p class="muted" id="fuelDesc">Plan your carbohydrate intake.</p>
+</div>
+</div>
+</main>
+
+<footer>
+<p>© 2026 Runner's Toolkit</p>
+<p id="footerText">Train Smarter. Run Stronger. | Made for runners worldwide.</p>
+</footer>
+
+<script>
+let french=false;
+
+function toggleLang(){
+french=!french;
+document.documentElement.lang=french?"fr":"en";
+const t={
+tag:["YOUR RUNNING COMPANION","VOTRE COMPAGNON DE COURSE"],
+intro:["Free running calculators and practical tools to help you improve your performance, prepare for races and reach your goals.","Des calculateurs gratuits et des outils pratiques pour progresser, préparer vos courses et atteindre vos objectifs."],
+start:["Explore Free Tools","Découvrir les outils"],
+toolsTitle:["Free Running Tools","Outils gratuits pour coureurs"],
+toolsDesc:["Simple tools. Better training. Stronger runners.","Des outils simples. Un meilleur entraînement. Des coureurs plus forts."],
+calcTitle:["🏃 Running Pace Calculator","🏃 Calculateur d'allure"],
+calcDesc:["Enter your distance and finishing time.","Entrez votre distance et votre temps."],
+distanceLabel:["Distance (km)","Distance (km)"],
+timeLabel:["Finishing time","Temps réalisé"],
+calcButton:["Calculate My Pace","Calculer mon allure"],
+paceLabel:["Your running pace","Votre allure"],
+speedLabel:["Average speed","Vitesse moyenne"],
+comingTitle:["More Tools Coming Soon","D'autres outils arrivent bientôt"],
+comingDesc:["We are building useful tools for every runner.","Nous développons des outils utiles pour tous les coureurs."],
+vmaDesc:["Calculate your maximum aerobic speed.","Calculez votre vitesse maximale aérobie."],
+raceDesc:["Estimate your future race times.","Estimez vos futurs temps de course."],
+splitDesc:["Plan your race pace and splits.","Planifiez votre allure et vos passages."],
+fuelDesc:["Plan your carbohydrate intake.","Planifiez vos apports en glucides."],
+footerText:["Train Smarter. Run Stronger. | Made for runners worldwide.","Entraînez-vous mieux. Courez plus fort. | Pour les coureurs du monde entier."]
+};
+Object.keys(t).forEach(id=>{
+document.getElementById(id).textContent=t[id][french?1:0];
+});
+document.getElementById("title").innerHTML=french?"Entraînez-vous mieux.<br><span>Courez plus fort.</span>":"Train Smarter.<br><span>Run Stronger.</span>";
+}
+
+function calculate(){
+const d=Number(document.getElementById("distance").value);
+const h=Number(document.getElementById("hours").value)||0;
+const m=Number(document.getElementById("minutes").value)||0;
+const s=Number(document.getElementById("seconds").value)||0;
+const total=h*3600+m*60+s;
+if(!Number.isFinite(d)||d<=0||total<=0||m>59||s>59){
+alert(french?"Veuillez entrer une distance et un temps valides.":"Please enter a valid distance and time.");
+return;
+}
+const pace=total/d;
+const pm=Math.floor(pace/60);
+const ps=Math.round(pace%60);
+const roundedSeconds=ps===60?0:ps;
+const roundedMinutes=ps===60?pm+1:pm;
+const speed=d/(total/3600);
+document.getElementById("pace").textContent=String(roundedMinutes).padStart(2,"0")+":"+String(roundedSeconds).padStart(2,"0")+" /km";
+document.getElementById("speed").textContent=speed.toFixed(2)+" km/h";
+document.getElementById("result").style.display="block";
+}
+</script>
+</body>
+</html>

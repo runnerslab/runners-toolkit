@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free running calculators: pace, speed and VMA.">
+<meta name="description" content="Free running calculators: pace, VMA and race time predictions.">
 <title>Runner's Toolkit | Train Smarter. Run Stronger.</title>
 
 <style>
@@ -23,11 +23,7 @@ header {
   background: #17243a;
 }
 
-header h1 {
-  color: #42d6a4;
-  margin-bottom: 8px;
-}
-
+header h1 { color: #42d6a4; }
 header p { color: #b8c5d8; }
 
 nav {
@@ -71,7 +67,7 @@ label {
   color: #d6dfeb;
 }
 
-input {
+input, select {
   width: 100%;
   padding: 13px;
   border-radius: 8px;
@@ -95,12 +91,11 @@ input {
   padding: 17px;
   background: #263750;
   border-radius: 10px;
-  line-height: 1.8;
+  line-height: 1.9;
+  overflow-wrap: break-word;
 }
 
-.result strong {
-  color: #42d6a4;
-}
+.result strong { color: #42d6a4; }
 
 footer {
   text-align: center;
@@ -125,6 +120,7 @@ footer {
 
 <main class="container">
 
+  <!-- PACE CALCULATOR -->
   <section class="calculator">
     <h2 id="paceTitle">Running Pace Calculator</h2>
 
@@ -137,11 +133,14 @@ footer {
     <label id="secondsLabel" for="seconds">Seconds</label>
     <input id="seconds" type="number" min="0" max="59" placeholder="0">
 
-    <button class="calc-btn" id="paceButton" onclick="calculatePace()">Calculate Pace</button>
+    <button class="calc-btn" id="paceButton" onclick="calculatePace()">
+      Calculate Pace
+    </button>
 
     <div class="result" id="paceResult"></div>
   </section>
 
+  <!-- VMA CALCULATOR -->
   <section class="calculator">
     <h2 id="vmaTitle">VMA Calculator</h2>
 
@@ -152,9 +151,40 @@ footer {
     <label id="vmaDistanceLabel" for="vmaDistance">Distance (meters)</label>
     <input id="vmaDistance" type="number" min="1" placeholder="1400">
 
-    <button class="calc-btn" id="vmaButton" onclick="calculateVMA()">Calculate VMA</button>
+    <button class="calc-btn" id="vmaButton" onclick="calculateVMA()">
+      Calculate VMA
+    </button>
 
     <div class="result" id="vmaResult"></div>
+  </section>
+
+  <!-- RACE TIME PREDICTOR -->
+  <section class="calculator">
+    <h2 id="raceTitle">Race Time Predictor</h2>
+
+    <p id="raceDescription">
+      Enter a recent race result to predict your times over other distances.
+    </p>
+
+    <label id="raceDistanceLabel" for="raceDistance">Your race distance</label>
+    <select id="raceDistance">
+      <option value="5">5 km</option>
+      <option value="10">10 km</option>
+      <option value="21.0975">Half Marathon</option>
+      <option value="42.195">Marathon</option>
+    </select>
+
+    <label id="raceMinutesLabel" for="raceMinutes">Time (minutes)</label>
+    <input id="raceMinutes" type="number" min="0" placeholder="50">
+
+    <label id="raceSecondsLabel" for="raceSeconds">Seconds</label>
+    <input id="raceSeconds" type="number" min="0" max="59" placeholder="0">
+
+    <button class="calc-btn" id="raceButton" onclick="calculateRace()">
+      Predict Race Times
+    </button>
+
+    <div class="result" id="raceResult"></div>
   </section>
 
 </main>
@@ -164,54 +194,71 @@ footer {
 </footer>
 
 <script>
+
 let language = "en";
 
 function setLanguage(lang) {
   language = lang;
-
   const fr = lang === "fr";
 
   document.documentElement.lang = lang;
 
-  document.getElementById("subtitle").textContent =
-    fr ? "Entraînez-vous mieux. Courez plus fort." : "Train Smarter. Run Stronger.";
+  const translations = {
+    subtitle: ["Train Smarter. Run Stronger.", "Entraînez-vous mieux. Courez plus fort."],
+    paceTitle: ["Running Pace Calculator", "Calculateur d'allure"],
+    distanceLabel: ["Distance (km)", "Distance (km)"],
+    timeLabel: ["Time (minutes)", "Temps (minutes)"],
+    secondsLabel: ["Seconds", "Secondes"],
+    paceButton: ["Calculate Pace", "Calculer l'allure"],
+    vmaTitle: ["VMA Calculator", "Calculateur VMA"],
+    vmaDescription: [
+      "Enter the distance covered during a 6-minute test.",
+      "Entrez la distance parcourue pendant un test de 6 minutes."
+    ],
+    vmaDistanceLabel: ["Distance (meters)", "Distance (mètres)"],
+    vmaButton: ["Calculate VMA", "Calculer la VMA"],
+    raceTitle: ["Race Time Predictor", "Prédicteur de temps de course"],
+    raceDescription: [
+      "Enter a recent race result to predict your times over other distances.",
+      "Entrez un résultat récent pour estimer vos temps sur d'autres distances."
+    ],
+    raceDistanceLabel: ["Your race distance", "Distance de votre course"],
+    raceMinutesLabel: ["Time (minutes)", "Temps (minutes)"],
+    raceSecondsLabel: ["Seconds", "Secondes"],
+    raceButton: ["Predict Race Times", "Prédire les temps"]
+  };
 
-  document.getElementById("paceTitle").textContent =
-    fr ? "Calculateur d'allure" : "Running Pace Calculator";
+  Object.keys(translations).forEach(id => {
+    document.getElementById(id).textContent =
+      translations[id][fr ? 1 : 0];
+  });
 
-  document.getElementById("distanceLabel").textContent =
-    fr ? "Distance (km)" : "Distance (km)";
+  const options = document.getElementById("raceDistance").options;
+  options[0].text = "5 km";
+  options[1].text = "10 km";
+  options[2].text = fr ? "Semi-marathon" : "Half Marathon";
+  options[3].text = "Marathon";
 
-  document.getElementById("timeLabel").textContent =
-    fr ? "Temps (minutes)" : "Time (minutes)";
-
-  document.getElementById("secondsLabel").textContent =
-    fr ? "Secondes" : "Seconds";
-
-  document.getElementById("paceButton").textContent =
-    fr ? "Calculer l'allure" : "Calculate Pace";
-
-  document.getElementById("vmaTitle").textContent =
-    fr ? "Calculateur VMA" : "VMA Calculator";
-
-  document.getElementById("vmaDescription").textContent =
-    fr ? "Entrez la distance parcourue pendant un test de 6 minutes."
-       : "Enter the distance covered during a 6-minute test.";
-
-  document.getElementById("vmaDistanceLabel").textContent =
-    fr ? "Distance (mètres)" : "Distance (meters)";
-
-  document.getElementById("vmaButton").textContent =
-    fr ? "Calculer la VMA" : "Calculate VMA";
-
-  document.getElementById("paceResult").style.display = "none";
-  document.getElementById("vmaResult").style.display = "none";
+  document.querySelectorAll(".result").forEach(el => {
+    el.style.display = "none";
+  });
 }
 
-function formatPace(seconds) {
-  const min = Math.floor(seconds / 60);
-  const sec = Math.round(seconds % 60);
+function formatPace(totalSeconds) {
+  const min = Math.floor(totalSeconds / 60);
+  const sec = Math.round(totalSeconds % 60);
   return min + ":" + String(sec).padStart(2, "0");
+}
+
+function formatTime(totalSeconds) {
+  const total = Math.round(totalSeconds);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+
+  return h + ":" +
+    String(m).padStart(2, "0") + ":" +
+    String(s).padStart(2, "0");
 }
 
 function calculatePace() {
@@ -220,20 +267,18 @@ function calculatePace() {
   const seconds = Number(document.getElementById("seconds").value || 0);
 
   const result = document.getElementById("paceResult");
+  const total = minutes * 60 + seconds;
 
-  if (
-    !Number.isFinite(distance) || distance <= 0 ||
-    !Number.isFinite(minutes) || minutes < 0 ||
-    !Number.isFinite(seconds) || seconds < 0 || seconds >= 60 ||
-    minutes * 60 + seconds <= 0
-  ) {
-    alert(language === "fr" ? "Veuillez vérifier vos valeurs." : "Please check your values.");
+  if (!Number.isFinite(distance) || distance <= 0 ||
+      !Number.isFinite(minutes) || minutes < 0 ||
+      !Number.isFinite(seconds) || seconds < 0 ||
+      seconds >= 60 || total <= 0) {
+    alert(language === "fr" ? "Vérifiez vos valeurs." : "Please check your values.");
     return;
   }
 
-  const totalSeconds = minutes * 60 + seconds;
-  const pace = totalSeconds / distance;
-  const speed = distance / (totalSeconds / 3600);
+  const pace = total / distance;
+  const speed = distance / (total / 3600);
 
   result.innerHTML =
     "<strong>" + (language === "fr" ? "Allure :" : "Pace:") +
@@ -256,11 +301,6 @@ function calculateVMA() {
   const vma = distance / 100;
   const pace = 360000 / distance;
 
-  const easyMin = vma * 0.65;
-  const easyMax = vma * 0.75;
-  const intervalMin = vma * 0.95;
-  const intervalMax = vma * 1.00;
-
   result.innerHTML =
     "<strong>VMA:</strong> " + vma.toFixed(2) + " km/h<br>" +
     "<strong>" + (language === "fr" ? "Allure équivalente :" : "Equivalent pace:") +
@@ -269,14 +309,60 @@ function calculateVMA() {
     "<strong>" + (language === "fr" ? "Repères indicatifs :" : "Indicative training ranges:") + "</strong><br>" +
 
     (language === "fr" ? "Endurance facile (65–75%) : " : "Easy running (65–75%): ") +
-    easyMin.toFixed(1) + "–" + easyMax.toFixed(1) + " km/h<br>" +
+    (vma * 0.65).toFixed(1) + "–" + (vma * 0.75).toFixed(1) + " km/h<br>" +
 
     (language === "fr" ? "Intervalles (95–100%) : " : "Intervals (95–100%): ") +
-    intervalMin.toFixed(1) + "–" + intervalMax.toFixed(1) + " km/h";
+    (vma * 0.95).toFixed(1) + "–" + vma.toFixed(1) + " km/h";
 
   result.style.display = "block";
 }
+
+function calculateRace() {
+  const distance = Number(document.getElementById("raceDistance").value);
+  const minutes = Number(document.getElementById("raceMinutes").value);
+  const seconds = Number(document.getElementById("raceSeconds").value || 0);
+
+  const result = document.getElementById("raceResult");
+  const total = minutes * 60 + seconds;
+
+  if (!Number.isFinite(minutes) || minutes < 0 ||
+      !Number.isFinite(seconds) || seconds < 0 ||
+      seconds >= 60 || total <= 0) {
+    alert(language === "fr" ? "Vérifiez votre temps." : "Please check your time.");
+    return;
+  }
+
+  const distances = [
+    { name: "5 km", km: 5 },
+    { name: "10 km", km: 10 },
+    { name: language === "fr" ? "Semi-marathon" : "Half Marathon", km: 21.0975 },
+    { name: "Marathon", km: 42.195 }
+  ];
+
+  const exponent = 1.06;
+
+  let html = "<strong>" +
+    (language === "fr" ? "Temps estimés :" : "Predicted times:") +
+    "</strong><br>";
+
+  distances.forEach(race => {
+    const predicted = total * Math.pow(race.km / distance, exponent);
+    html += race.name + ": <strong>" + formatTime(predicted) +
+      "</strong><br>";
+  });
+
+  html += "<br><small>" +
+    (language === "fr"
+      ? "Estimation indicative basée sur la formule de Riegel. Le résultat réel dépend de votre endurance et de votre préparation."
+      : "Indicative estimate using the Riegel formula. Actual results depend on endurance and preparation.") +
+    "</small>";
+
+  result.innerHTML = html;
+  result.style.display = "block";
+}
+
 </script>
 
 </body>
-</html>
+  </html>
+      

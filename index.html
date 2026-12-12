@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta id="metaDescription" name="description" content="Free running calculators for pace, VMA, race time predictions and training paces. Improve your running performance with Runner's Toolkit.">
+<meta id="metaDescription" name="description" content="Free running calculators for pace, VMA, race predictions and training paces.">
 <meta name="author" content="Runner's Toolkit">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#101827">
@@ -13,13 +13,12 @@
 <link rel="canonical" href="https://runnerslab.github.io/runners-toolkit/">
 
 <meta property="og:title" id="ogTitle" content="Runner's Toolkit | Free Running Calculators">
-<meta property="og:description" id="ogDescription" content="Free running tools to calculate pace, VMA, race predictions and training paces.">
+<meta property="og:description" id="ogDescription" content="Free running calculators and training tools.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runnerslab.github.io/runners-toolkit/">
-
 <meta name="twitter:card" content="summary">
 
-<title>Free Running Calculators & Training Tools | Runner's Toolkit</title>
+<title>Free Running Calculators | Runner's Toolkit</title>
 
 <script type="application/ld+json">
 {
@@ -168,6 +167,8 @@ input:focus, select:focus {
 
 .result strong { color: #42d6a4; }
 
+.result p { margin: 5px 0; }
+
 .intro {
   line-height: 1.8;
   color: #d6dfeb;
@@ -210,8 +211,14 @@ footer a {
 </header>
 
 <nav>
-  <button class="lang active" id="englishButton" type="button" onclick="setLanguage('en')" aria-pressed="true">English</button>
-  <button class="lang" id="frenchButton" type="button" onclick="setLanguage('fr')" aria-pressed="false">Français</button>
+  <button class="lang active" id="englishButton"
+    type="button" onclick="setLanguage('en')"
+    aria-pressed="true">English</button>
+
+  <button class="lang" id="frenchButton"
+    type="button" onclick="setLanguage('fr')"
+    aria-pressed="false">Français</button>
+
   <a href="about.html" class="nav-link" id="aboutLink">About</a>
   <a href="contact.html" class="nav-link" id="contactLink">Contact</a>
 </nav>
@@ -234,21 +241,30 @@ footer a {
   </p>
 </section>
 
+<!-- PACE CALCULATOR -->
+
 <section class="calculator">
   <h2 id="paceTitle">Running Pace Calculator</h2>
 
   <label id="distanceLabel" for="distance">Distance (km)</label>
-  <input id="distance" type="number" min="0.01" step="any" placeholder="10" aria-label="Running distance in kilometers">
+  <input id="distance" type="number" min="0.01" step="any"
+    placeholder="10" aria-label="Running distance in kilometers">
 
   <label id="timeLabel" for="minutes">Time (minutes)</label>
-  <input id="minutes" type="number" min="0" placeholder="50" aria-label="Running time in minutes">
+  <input id="minutes" type="number" min="0"
+    placeholder="50" aria-label="Running time in minutes">
 
   <label id="secondsLabel" for="seconds">Seconds</label>
-  <input id="seconds" type="number" min="0" max="59" placeholder="0" aria-label="Additional seconds">
+  <input id="seconds" type="number" min="0" max="59"
+    placeholder="0" aria-label="Additional seconds">
 
-  <button class="calc-btn" id="paceButton" type="button" onclick="calculatePace()">Calculate Pace</button>
+  <button class="calc-btn" id="paceButton"
+    type="button" onclick="calculatePace()">Calculate Pace</button>
+
   <div class="result" id="paceResult" aria-live="polite"></div>
 </section>
+
+<!-- VMA CALCULATOR -->
 
 <section class="calculator">
   <h2 id="vmaTitle">VMA Calculator</h2>
@@ -256,11 +272,16 @@ footer a {
   <p id="vmaDescription">Enter the distance covered during a 6-minute test.</p>
 
   <label id="vmaDistanceLabel" for="vmaDistance">Distance (meters)</label>
-  <input id="vmaDistance" type="number" min="1" placeholder="1400" aria-label="Distance covered in meters during a six-minute test">
+  <input id="vmaDistance" type="number" min="1"
+    placeholder="1400" aria-label="Distance covered during a six-minute test">
 
-  <button class="calc-btn" id="vmaButton" type="button" onclick="calculateVMA()">Calculate VMA</button>
+  <button class="calc-btn" id="vmaButton"
+    type="button" onclick="calculateVMA()">Calculate VMA</button>
+
   <div class="result" id="vmaResult" aria-live="polite"></div>
 </section>
+
+<!-- RACE PREDICTOR -->
 
 <section class="calculator">
   <h2 id="raceTitle">Race Time Predictor</h2>
@@ -276,14 +297,20 @@ footer a {
   </select>
 
   <label id="raceMinutesLabel" for="raceMinutes">Time (minutes)</label>
-  <input id="raceMinutes" type="number" min="0" placeholder="50" aria-label="Race time in minutes">
+  <input id="raceMinutes" type="number" min="0"
+    placeholder="50" aria-label="Race time in minutes">
 
   <label id="raceSecondsLabel" for="raceSeconds">Seconds</label>
-  <input id="raceSeconds" type="number" min="0" max="59" placeholder="0" aria-label="Additional race seconds">
+  <input id="raceSeconds" type="number" min="0" max="59"
+    placeholder="0" aria-label="Additional race seconds">
 
-  <button class="calc-btn" id="raceButton" type="button" onclick="calculateRace()">Predict Race Times</button>
+  <button class="calc-btn" id="raceButton"
+    type="button" onclick="calculateRace()">Predict Race Times</button>
+
   <div class="result" id="raceResult" aria-live="polite"></div>
 </section>
+
+<!-- TRAINING PACE CALCULATOR -->
 
 <section class="calculator">
   <h2 id="trainingTitle">Training Pace Calculator</h2>
@@ -299,12 +326,16 @@ footer a {
   </select>
 
   <label id="trainingMinutesLabel" for="trainingMinutes">Race time (minutes)</label>
-  <input id="trainingMinutes" type="number" min="0" placeholder="48" aria-label="Recent race time in minutes">
+  <input id="trainingMinutes" type="number" min="0"
+    placeholder="48" aria-label="Recent race time in minutes">
 
   <label id="trainingSecondsLabel" for="trainingSeconds">Seconds</label>
-  <input id="trainingSeconds" type="number" min="0" max="59" placeholder="0" aria-label="Additional race seconds">
+  <input id="trainingSeconds" type="number" min="0" max="59"
+    placeholder="0" aria-label="Additional race seconds">
 
-  <button class="calc-btn" id="trainingButton" type="button" onclick="calculateTraining()">Calculate Training Paces</button>
+  <button class="calc-btn" id="trainingButton"
+    type="button" onclick="calculateTraining()">Calculate Training Paces</button>
+
   <div class="result" id="trainingResult" aria-live="polite"></div>
 </section>
 
@@ -313,8 +344,10 @@ footer a {
 <footer>
   <span id="footerSlogan">Runner's Toolkit — Train Smarter. Run Stronger.</span>
   <br><br>
+
   <a href="about.html" id="footerAbout">About</a> |
   <a href="contact.html" id="footerContact">Contact</a>
+
   <br><br>
   <span id="copyright">© 2026 Runner's Toolkit. All rights reserved.</span>
 </footer>
@@ -324,151 +357,169 @@ footer a {
 let language = "en";
 
 const translations = {
-  en: {
-    title: "Free Running Calculators & Training Tools | Runner's Toolkit",
-    description: "Free running calculators for pace, VMA, race time predictions and training paces. Improve your running performance with Runner's Toolkit.",
-    ogTitle: "Runner's Toolkit | Free Running Calculators",
-    ogDescription: "Free running tools to calculate pace, VMA, race predictions and training paces.",
 
-    subtitle: "Train Smarter. Run Stronger.",
-    aboutLink: "About",
-    contactLink: "Contact",
+en: {
+  title: "Free Running Calculators & Training Tools | Runner's Toolkit",
+  description: "Free running calculators for pace, VMA, race time predictions and training paces. Improve your running performance with Runner's Toolkit.",
+  ogTitle: "Runner's Toolkit | Free Running Calculators",
+  ogDescription: "Free running tools to calculate pace, VMA, race predictions and training paces.",
 
-    introTitle: "Free Running Calculators and Training Tools",
-    introText1: "Welcome to Runner's Toolkit, a free online platform designed to help runners improve their performance. Whether you are preparing for a 5K, 10K, half marathon or marathon, our running calculators provide useful information to support your training.",
-    introText2: "Calculate your running pace, estimate your VMA, predict race times and discover personalized training paces. All tools are free and easy to use.",
-    introText3: "Runner's Toolkit helps beginners and experienced runners train smarter, monitor their progress and reach their running goals.",
+  subtitle: "Train Smarter. Run Stronger.",
+  aboutLink: "About",
+  contactLink: "Contact",
 
-    paceTitle: "Running Pace Calculator",
-    distanceLabel: "Distance (km)",
-    timeLabel: "Time (minutes)",
-    secondsLabel: "Seconds",
-    paceButton: "Calculate Pace",
+  introTitle: "Free Running Calculators and Training Tools",
+  introText1: "Welcome to Runner's Toolkit, a free online platform designed to help runners improve their performance. Whether you are preparing for a 5K, 10K, half marathon or marathon, our running calculators provide useful information to support your training.",
+  introText2: "Calculate your running pace, estimate your VMA, predict race times and discover personalized training paces. All tools are free and easy to use.",
+  introText3: "Runner's Toolkit helps beginners and experienced runners train smarter, monitor their progress and reach their running goals.",
 
-    vmaTitle: "VMA Calculator",
-    vmaDescription: "Enter the distance covered during a 6-minute test.",
-    vmaDistanceLabel: "Distance (meters)",
-    vmaButton: "Calculate VMA",
+  paceTitle: "Running Pace Calculator",
+  distanceLabel: "Distance (km)",
+  timeLabel: "Time (minutes)",
+  secondsLabel: "Seconds",
+  paceButton: "Calculate Pace",
 
-    raceTitle: "Race Time Predictor",
-    raceDescription: "Enter a recent race result to predict your times over other distances.",
-    raceDistanceLabel: "Your race distance",
-    raceMinutesLabel: "Time (minutes)",
-    raceSecondsLabel: "Seconds",
-    raceButton: "Predict Race Times",
+  vmaTitle: "VMA Calculator",
+  vmaDescription: "Enter the distance covered during a 6-minute test.",
+  vmaDistanceLabel: "Distance (meters)",
+  vmaButton: "Calculate VMA",
 
-    trainingTitle: "Training Pace Calculator",
-    trainingDescription: "Enter a recent race result to calculate your training paces.",
-    trainingDistanceLabel: "Recent race distance",
-    trainingMinutesLabel: "Race time (minutes)",
-    trainingSecondsLabel: "Seconds",
-    trainingButton: "Calculate Training Paces",
+  raceTitle: "Race Time Predictor",
+  raceDescription: "Enter a recent race result to predict your times over other distances.",
+  raceDistanceLabel: "Your race distance",
+  raceMinutesLabel: "Time (minutes)",
+  raceSecondsLabel: "Seconds",
+  raceButton: "Predict Race Times",
 
-    half: "Half Marathon",
-    marathon: "Marathon",
-    footerSlogan: "Runner's Toolkit — Train Smarter. Run Stronger.",
-    footerAbout: "About",
-    footerContact: "Contact",
-    copyright: "© 2026 Runner's Toolkit. All rights reserved.",
+  trainingTitle: "Training Pace Calculator",
+  trainingDescription: "Enter a recent race result to calculate your training paces.",
+  trainingDistanceLabel: "Recent race distance",
+  trainingMinutesLabel: "Race time (minutes)",
+  trainingSecondsLabel: "Seconds",
+  trainingButton: "Calculate Training Paces",
 
-    checkValues: "Please check your values.",
-    validDistance: "Enter a valid distance.",
-    checkTime: "Please check your time.",
-    checkRaceTime: "Please check your race time.",
-    invalidResult: "Invalid race result.",
+  half: "Half Marathon",
+  marathon: "Marathon",
 
-    pace: "Pace:",
-    speed: "Speed:",
-    equivalentPace: "Equivalent pace:",
-    ranges: "Indicative training ranges:",
-    easy: "Easy running (65–75%):",
-    intervals: "Intervals (95–100%):",
+  footerSlogan: "Runner's Toolkit — Train Smarter. Run Stronger.",
+  footerAbout: "About",
+  footerContact: "Contact",
+  copyright: "© 2026 Runner's Toolkit. All rights reserved.",
 
-    predictedTimes: "Predicted times:",
-    raceExplanation: "Indicative estimate using the Riegel formula. Actual results depend on endurance and preparation.",
+  checkValues: "Please check your values.",
+  validDistance: "Enter a valid distance.",
+  checkTime: "Please check your time.",
+  checkRaceTime: "Please check your race time.",
+  invalidResult: "Invalid race result.",
 
-    trainingProfile: "Your Training Profile",
-    recommendedPaces: "Recommended Training Paces:",
-    recovery: "Recovery Run:",
-    easyRun: "Easy Run:",
-    threshold: "Threshold:",
-    interval: "Interval:",
-    marathonPace: "Estimated Marathon Pace:",
-    trainingExplanation: "Based on the Daniels VDOT model and a Riegel marathon prediction. These paces are estimates and should be adjusted to your fitness, recovery and training experience."
-  },
+  pace: "Pace:",
+  speed: "Speed:",
+  equivalentPace: "Equivalent pace:",
+  ranges: "Indicative training ranges:",
+  easy: "Easy running (65–75% VMA):",
+  intervals: "Intervals (95–100% VMA):",
+  vmaResult: "Your estimated VMA:",
+  kmh: "km/h",
 
-  fr: {
-    title: "Calculateurs de course à pied et outils d'entraînement gratuits | Runner's Toolkit",
-    description: "Calculateurs gratuits pour l'allure, la VMA, les temps de course et les allures d'entraînement. Améliorez vos performances avec Runner's Toolkit.",
-    ogTitle: "Runner's Toolkit | Calculateurs de course à pied gratuits",
-    ogDescription: "Des outils gratuits pour calculer votre allure, votre VMA, vos temps de course et vos allures d'entraînement.",
+  predictedTimes: "Predicted times:",
+  fiveK: "5 km:",
+  tenK: "10 km:",
+  halfResult: "Half Marathon:",
+  marathonResult: "Marathon:",
+  raceExplanation: "Indicative estimate using the Riegel formula. Actual results depend on endurance and preparation.",
 
-    subtitle: "Entraînez-vous mieux. Courez plus fort.",
-    aboutLink: "À propos",
-    contactLink: "Contact",
+  trainingProfile: "Your Training Profile",
+  recommendedPaces: "Recommended Training Paces:",
+  recovery: "Recovery Run:",
+  easyRun: "Easy Run:",
+  threshold: "Threshold:",
+  interval: "Interval:",
+  marathonPace: "Estimated Marathon Pace:",
+  trainingExplanation: "Indicative training paces estimated from your race performance. Adapt them to your fitness, recovery and training experience.",
+  perKm: "/km"
+},
 
-    introTitle: "Calculateurs de course à pied et outils d'entraînement gratuits",
-    introText1: "Bienvenue sur Runner's Toolkit, une plateforme gratuite conçue pour aider les coureurs à améliorer leurs performances. Que vous prépariez un 5 km, un 10 km, un semi-marathon ou un marathon, nos calculateurs vous accompagnent dans votre entraînement.",
-    introText2: "Calculez votre allure, estimez votre VMA, prédisez vos temps de course et découvrez vos allures d'entraînement personnalisées. Tous les outils sont gratuits et faciles à utiliser.",
-    introText3: "Runner's Toolkit aide les débutants et les coureurs expérimentés à mieux s'entraîner, suivre leurs progrès et atteindre leurs objectifs.",
+fr: {
+  title: "Calculateurs de course à pied et outils d'entraînement gratuits | Runner's Toolkit",
+  description: "Calculateurs gratuits pour l'allure, la VMA, les temps de course et les allures d'entraînement.",
+  ogTitle: "Runner's Toolkit | Calculateurs de course à pied gratuits",
+  ogDescription: "Des outils gratuits pour calculer votre allure, votre VMA et vos temps de course.",
 
-    paceTitle: "Calculateur d'allure",
-    distanceLabel: "Distance (km)",
-    timeLabel: "Temps (minutes)",
-    secondsLabel: "Secondes",
-    paceButton: "Calculer l'allure",
+  subtitle: "Entraînez-vous mieux. Courez plus fort.",
+  aboutLink: "À propos",
+  contactLink: "Contact",
 
-    vmaTitle: "Calculateur de VMA",
-    vmaDescription: "Entrez la distance parcourue pendant un test de 6 minutes.",
-    vmaDistanceLabel: "Distance (mètres)",
-    vmaButton: "Calculer la VMA",
+  introTitle: "Calculateurs de course à pied et outils d'entraînement gratuits",
+  introText1: "Bienvenue sur Runner's Toolkit, une plateforme gratuite conçue pour aider les coureurs à améliorer leurs performances. Que vous prépariez un 5 km, un 10 km, un semi-marathon ou un marathon, nos calculateurs vous accompagnent dans votre entraînement.",
+  introText2: "Calculez votre allure, estimez votre VMA, prédisez vos temps de course et découvrez vos allures d'entraînement personnalisées. Tous les outils sont gratuits et faciles à utiliser.",
+  introText3: "Runner's Toolkit aide les débutants et les coureurs expérimentés à mieux s'entraîner, suivre leurs progrès et atteindre leurs objectifs.",
 
-    raceTitle: "Prédicteur de temps de course",
-    raceDescription: "Entrez un résultat récent pour estimer vos temps sur d'autres distances.",
-    raceDistanceLabel: "Distance de votre course",
-    raceMinutesLabel: "Temps (minutes)",
-    raceSecondsLabel: "Secondes",
-    raceButton: "Prédire les temps de course",
+  paceTitle: "Calculateur d'allure",
+  distanceLabel: "Distance (km)",
+  timeLabel: "Temps (minutes)",
+  secondsLabel: "Secondes",
+  paceButton: "Calculer l'allure",
 
-    trainingTitle: "Calculateur d'allures d'entraînement",
-    trainingDescription: "Entrez un résultat récent pour calculer vos allures d'entraînement.",
-    trainingDistanceLabel: "Distance de la course récente",
-    trainingMinutesLabel: "Temps de course (minutes)",
-    trainingSecondsLabel: "Secondes",
-    trainingButton: "Calculer les allures",
+  vmaTitle: "Calculateur de VMA",
+  vmaDescription: "Entrez la distance parcourue pendant un test de 6 minutes.",
+  vmaDistanceLabel: "Distance (mètres)",
+  vmaButton: "Calculer la VMA",
 
-    half: "Semi-marathon",
-    marathon: "Marathon",
-    footerSlogan: "Runner's Toolkit — Entraînez-vous mieux. Courez plus fort.",
-    footerAbout: "À propos",
-    footerContact: "Contact",
-    copyright: "© 2026 Runner's Toolkit. Tous droits réservés.",
+  raceTitle: "Prédicteur de temps de course",
+  raceDescription: "Entrez un résultat récent pour estimer vos temps sur d'autres distances.",
+  raceDistanceLabel: "Distance de votre course",
+  raceMinutesLabel: "Temps (minutes)",
+  raceSecondsLabel: "Secondes",
+  raceButton: "Prédire les temps de course",
 
-    checkValues: "Veuillez vérifier vos valeurs.",
-    validDistance: "Veuillez entrer une distance valide.",
-    checkTime: "Veuillez vérifier votre temps.",
-    checkRaceTime: "Veuillez vérifier votre temps de course.",
-    invalidResult: "Résultat non valide.",
+  trainingTitle: "Calculateur d'allures d'entraînement",
+  trainingDescription: "Entrez un résultat récent pour calculer vos allures d'entraînement.",
+  trainingDistanceLabel: "Distance de la course récente",
+  trainingMinutesLabel: "Temps de course (minutes)",
+  trainingSecondsLabel: "Secondes",
+  trainingButton: "Calculer les allures",
 
-    pace: "Allure :",
-    speed: "Vitesse :",
-    equivalentPace: "Allure équivalente :",
-    ranges: "Repères d'entraînement indicatifs :",
-    easy: "Endurance facile (65–75 %) :",
-    intervals: "Intervalles (95–100 %) :",
+  half: "Semi-marathon",
+  marathon: "Marathon",
 
-    predictedTimes: "Temps estimés :",
-    raceExplanation: "Estimation indicative basée sur la formule de Riegel. Le résultat réel dépend de votre endurance et de votre préparation.",
+  footerSlogan: "Runner's Toolkit — Entraînez-vous mieux. Courez plus fort.",
+  footerAbout: "À propos",
+  footerContact: "Contact",
+  copyright: "© 2026 Runner's Toolkit. Tous droits réservés.",
 
-    trainingProfile: "Votre profil d'entraînement",
-    recommendedPaces: "Allures recommandées :",
-    recovery: "Récupération :",
-    easyRun: "Endurance facile :",
-    threshold: "Seuil :",
-    interval: "Intervalles :",
-    marathonPace: "Allure marathon estimée :",
-    trainingExplanation: "Calcul basé sur le modèle VDOT de Daniels et une estimation de Riegel pour le marathon. Ces allures sont indicatives et doivent être adaptées à votre niveau, votre récupération et votre expérience."
-  }
+  checkValues: "Veuillez vérifier vos valeurs.",
+  validDistance: "Veuillez entrer une distance valide.",
+  checkTime: "Veuillez vérifier votre temps.",
+  checkRaceTime: "Veuillez vérifier votre temps de course.",
+  invalidResult: "Résultat non valide.",
+
+  pace: "Allure :",
+  speed: "Vitesse :",
+  equivalentPace: "Allure équivalente :",
+  ranges: "Repères d'entraînement indicatifs :",
+  easy: "Endurance facile (65–75 % VMA) :",
+  intervals: "Intervalles (95–100 % VMA) :",
+  vmaResult: "Votre VMA estimée :",
+  kmh: "km/h",
+
+  predictedTimes: "Temps estimés :",
+  fiveK: "5 km :",
+  tenK: "10 km :",
+  halfResult: "Semi-marathon :",
+  marathonResult: "Marathon :",
+  raceExplanation: "Estimation indicative basée sur la formule de Riegel. Le résultat réel dépend de votre endurance et de votre préparation.",
+
+  trainingProfile: "Votre profil d'entraînement",
+  recommendedPaces: "Allures recommandées :",
+  recovery: "Récupération :",
+  easyRun: "Endurance facile :",
+  threshold: "Seuil :",
+  interval: "Intervalles :",
+  marathonPace: "Allure marathon estimée :",
+  trainingExplanation: "Allures indicatives estimées à partir de votre performance en course. Adaptez-les à votre niveau, votre récupération et votre expérience.",
+  perKm: "/km"
+}
+
 };
 
 const translatedIds = [
@@ -488,7 +539,7 @@ const ariaTranslations = {
   distance: ["Running distance in kilometers", "Distance de course en kilomètres"],
   minutes: ["Running time in minutes", "Temps de course en minutes"],
   seconds: ["Additional seconds", "Secondes supplémentaires"],
-  vmaDistance: ["Distance covered in meters during a six-minute test", "Distance parcourue en mètres pendant un test de six minutes"],
+  vmaDistance: ["Distance covered during a six-minute test", "Distance parcourue pendant un test de six minutes"],
   raceDistance: ["Race distance", "Distance de course"],
   raceMinutes: ["Race time in minutes", "Temps de course en minutes"],
   raceSeconds: ["Additional race seconds", "Secondes supplémentaires de course"],
@@ -499,6 +550,7 @@ const ariaTranslations = {
 
 function setLanguage(lang) {
   language = lang;
+
   const t = translations[lang];
   const fr = lang === "fr";
 
@@ -534,13 +586,15 @@ function setLanguage(lang) {
 
   document.querySelectorAll(".result").forEach(el => {
     el.style.display = "none";
+    el.innerHTML = "";
   });
 }
 
 function formatPace(totalSeconds) {
-  let rounded = Math.round(totalSeconds);
+  const rounded = Math.round(totalSeconds);
   const min = Math.floor(rounded / 60);
   const sec = rounded % 60;
+
   return min + ":" + String(sec).padStart(2, "0");
 }
 
@@ -554,26 +608,32 @@ function formatTime(totalSeconds) {
     ":" + String(s).padStart(2, "0");
 }
 
-function calculatePace() {
-  const t = translations[language];
+function showResult(element, html) {
+  element.innerHTML = html;
+  element.style.display = "block";
+}
 
-  const distance = Number(document.getElementById("distance").value);
-  const minutes = Number(document.getElementById("minutes").value);
-  const seconds = Number(document.getElementById("seconds").value || 0);
+function getRaceTime(minutesId, secondsId) {
+  const minutesInput = document.getElementById(minutesId);
+  const secondsInput = document.getElementById(secondsId);
 
-  const result = document.getElementById("paceResult");
-  const total = minutes * 60 + seconds;
+  const minutes = Number(minutesInput.value);
+  const seconds = Number(secondsInput.value || 0);
 
-  if (!Number.isFinite(distance) || distance <= 0 ||
-      !Number.isFinite(minutes) || minutes < 0 ||
-      !Number.isFinite(seconds) || seconds < 0 ||
-      seconds >= 60 || total <= 0) {
-    alert(t.checkValues);
-    return;
+  if (
+    minutesInput.value.trim() === "" ||
+    !Number.isFinite(minutes) ||
+    minutes < 0 ||
+    secondsInput.value.trim() === "" && secondsInput.value !== "" ||
+    !Number.isFinite(seconds) ||
+    seconds < 0 ||
+    seconds >= 60 ||
+    minutes * 60 + seconds <= 0
+  ) {
+    return null;
   }
 
-  const pace = total / distance;
-  const speed = distance / (total / 3600);
+  return minutes * 60 + seconds;
+}
 
-  result.innerHTML =
-    "<strong>" + t.pace + "</str
+// 1

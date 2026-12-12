@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://runnerslab.github.io/runners-toolkit/sitemap.xml

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Contact Runner's Toolkit.">
 <title>Contact | Runner's Toolkit</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -25,25 +26,97 @@ max-width:650px;
 background:#17243a;
 padding:35px;
 border-radius:16px;
+position:relative;
 }
 h1{color:#42d6a4}
 p{line-height:1.7;color:#cbd5e1}
 a{color:#42d6a4;text-decoration:none}
 .back{display:inline-block;margin-top:20px}
+.language{
+position:absolute;
+top:18px;
+right:18px;
+background:transparent;
+color:#42d6a4;
+border:1px solid #42d6a4;
+padding:7px 12px;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+@media(max-width:500px){
+.container{padding:25px}
+h1{padding-top:25px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
-<h1>Contact Us</h1>
-<p>
+
+<button class="language" onclick="toggleLanguage()" id="langBtn">FR</button>
+
+<h1 id="title">Contact Us</h1>
+
+<p id="intro">
 Have a question, suggestion or feedback about Runner's Toolkit?
 We would be happy to hear from you.
 </p>
-<p>
+
+<p id="message">
 We are currently preparing our contact email.
 Please check back soon.
 </p>
-<a class="back" href="index.html">← Back to Home</a>
+
+<a class="back" href="index.html" id="back">← Back to Home</a>
+
 </div>
+
+<script>
+let currentLanguage = "en";
+
+function toggleLanguage(){
+
+currentLanguage = currentLanguage === "en" ? "fr" : "en";
+
+const translations = {
+
+en:{
+title:"Contact Us",
+intro:"Have a question, suggestion or feedback about Runner's Toolkit? We would be happy to hear from you.",
+message:"We are currently preparing our contact email. Please check back soon.",
+back:"← Back to Home",
+pageTitle:"Contact | Runner's Toolkit",
+description:"Contact Runner's Toolkit."
+},
+
+fr:{
+title:"Contactez-nous",
+intro:"Vous avez une question, une suggestion ou un commentaire concernant Runner's Toolkit ? Nous serions ravis de vous lire.",
+message:"Nous préparons actuellement notre adresse e-mail de contact. Revenez bientôt pour découvrir les nouveautés.",
+back:"← Retour à l'accueil",
+pageTitle:"Contact | Runner's Toolkit",
+description:"Contactez l'équipe de Runner's Toolkit."
+}
+
+};
+
+const t = translations[currentLanguage];
+
+document.documentElement.lang = currentLanguage;
+document.getElementById("title").textContent = t.title;
+document.getElementById("intro").textContent = t.intro;
+document.getElementById("message").textContent = t.message;
+document.getElementById("back").textContent = t.back;
+document.getElementById("langBtn").textContent =
+currentLanguage === "en" ? "FR" : "EN";
+
+document.title = t.pageTitle;
+document.querySelector('meta[name="description"]').content = t.description;
+
+}
+</script>
+
 </body>
 </html>

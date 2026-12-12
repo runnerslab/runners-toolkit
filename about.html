@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Discover Runner's Toolkit, a free collection of running calculators and training tools designed for runners.">
 <title>About | Runner's Toolkit</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -26,6 +27,18 @@ text-decoration:none;
 font-size:24px;
 font-weight:bold;
 }
+.language{
+position:absolute;
+right:15px;
+top:25px;
+background:#19251f;
+color:#42d6a4;
+border:1px solid #42d6a4;
+padding:7px 12px;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
 main{
 max-width:800px;
 margin:55px auto;
@@ -40,6 +53,7 @@ padding:22px;
 border-radius:12px;
 margin-top:20px;
 }
+li{color:#c4d0ca;margin-bottom:7px}
 .button{
 display:inline-block;
 margin-top:25px;
@@ -56,26 +70,34 @@ padding:25px;
 border-top:1px solid #293a32;
 color:#91a49a;
 }
+@media(max-width:600px){
+main{margin:30px auto;padding:20px}
+h1{font-size:29px}
+header{padding-top:65px}
+.language{top:15px;right:15px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <a href="index.html">Runner's Toolkit</a>
+<button class="language" onclick="toggleLanguage()" id="langBtn">FR</button>
 </header>
 
 <main>
-<h1>About Runner's Toolkit</h1>
+<h1 id="title">About Runner's Toolkit</h1>
 
-<p>
+<p id="intro">
 Welcome to Runner's Toolkit, a platform created for runners
 who want to train smarter, understand their performance
 and achieve their running goals.
 </p>
 
 <div class="card">
-<h2>Our Mission</h2>
-<p>
+<h2 id="missionTitle">Our Mission</h2>
+<p id="missionText">
 Our mission is to make useful running tools accessible to everyone.
 Whether you are a beginner or an experienced runner,
 we want to help you better understand your training.
@@ -83,11 +105,11 @@ we want to help you better understand your training.
 </div>
 
 <div class="card">
-<h2>Our Tools</h2>
-<p>
+<h2 id="toolsTitle">Our Tools</h2>
+<p id="toolsIntro">
 Runner's Toolkit provides practical tools, including:
 </p>
-<ul>
+<ul id="toolsList">
 <li>Running Pace Calculator</li>
 <li>VMA Calculator</li>
 <li>Race Time Predictor</li>
@@ -96,19 +118,100 @@ Runner's Toolkit provides practical tools, including:
 </div>
 
 <div class="card">
-<h2>Train Smarter. Run Stronger.</h2>
-<p>
+<h2 id="slogan">Train Smarter. Run Stronger.</h2>
+<p id="sloganText">
 Every runner has a goal. Our goal is to help you get closer to yours,
 one kilometer at a time.
 </p>
 </div>
 
-<a class="button" href="index.html">Explore Our Tools</a>
+<a class="button" href="index.html" id="explore">Explore Our Tools</a>
 </main>
 
-<footer>
+<footer id="footer">
 © 2026 Runner's Toolkit. All rights reserved.
 </footer>
+
+<script>
+let currentLanguage = "en";
+
+function toggleLanguage(){
+currentLanguage = currentLanguage === "en" ? "fr" : "en";
+
+const translations = {
+en:{
+title:"About Runner's Toolkit",
+intro:"Welcome to Runner's Toolkit, a platform created for runners who want to train smarter, understand their performance and achieve their running goals.",
+missionTitle:"Our Mission",
+missionText:"Our mission is to make useful running tools accessible to everyone. Whether you are a beginner or an experienced runner, we want to help you better understand your training.",
+toolsTitle:"Our Tools",
+toolsIntro:"Runner's Toolkit provides practical tools, including:",
+tools:[
+"Running Pace Calculator",
+"VMA Calculator",
+"Race Time Predictor",
+"Training Pace Calculator"
+],
+slogan:"Train Smarter. Run Stronger.",
+sloganText:"Every runner has a goal. Our goal is to help you get closer to yours, one kilometer at a time.",
+explore:"Explore Our Tools",
+footer:"© 2026 Runner's Toolkit. All rights reserved."
+},
+fr:{
+title:"À propos de Runner's Toolkit",
+intro:"Bienvenue sur Runner's Toolkit, une plateforme créée pour les coureurs qui souhaitent s'entraîner plus intelligemment, comprendre leurs performances et atteindre leurs objectifs en course à pied.",
+missionTitle:"Notre mission",
+missionText:"Notre mission est de rendre les outils utiles à la course à pied accessibles à tous. Que vous soyez débutant ou coureur expérimenté, nous souhaitons vous aider à mieux comprendre votre entraînement.",
+toolsTitle:"Nos outils",
+toolsIntro:"Runner's Toolkit propose des outils pratiques, notamment :",
+tools:[
+"Calculateur d'allure de course",
+"Calculateur de VMA",
+"Prédicteur de temps de course",
+"Calculateur d'allures d'entraînement"
+],
+slogan:"Entraînez-vous plus intelligemment. Courez plus fort.",
+sloganText:"Chaque coureur a un objectif. Notre objectif est de vous aider à vous en rapprocher, kilomètre après kilomètre.",
+explore:"Découvrir nos outils",
+footer:"© 2026 Runner's Toolkit. Tous droits réservés."
+}
+};
+
+const t = translations[currentLanguage];
+
+document.documentElement.lang = currentLanguage;
+document.getElementById("title").textContent = t.title;
+document.getElementById("intro").textContent = t.intro;
+document.getElementById("missionTitle").textContent = t.missionTitle;
+document.getElementById("missionText").textContent = t.missionText;
+document.getElementById("toolsTitle").textContent = t.toolsTitle;
+document.getElementById("toolsIntro").textContent = t.toolsIntro;
+
+const list = document.getElementById("toolsList");
+list.innerHTML = "";
+t.tools.forEach(tool => {
+const li = document.createElement("li");
+li.textContent = tool;
+list.appendChild(li);
+});
+
+document.getElementById("slogan").textContent = t.slogan;
+document.getElementById("sloganText").textContent = t.sloganText;
+document.getElementById("explore").textContent = t.explore;
+document.getElementById("footer").textContent = t.footer;
+document.getElementById("langBtn").textContent =
+currentLanguage === "en" ? "FR" : "EN";
+
+document.title = currentLanguage === "en"
+? "About | Runner's Toolkit"
+: "À propos | Runner's Toolkit";
+
+document.querySelector('meta[name="description"]').content =
+currentLanguage === "en"
+? "Discover Runner's Toolkit, a free collection of running calculators and training tools designed for runners."
+: "Découvrez Runner's Toolkit, une collection gratuite de calculateurs et d'outils d'entraînement pour les coureurs.";
+}
+</script>
 
 </body>
 </html>

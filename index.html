@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free running calculators: pace, VMA and race time predictions.">
+<meta name="description" content="Free running calculators: pace, VMA, race predictions and training paces.">
 <title>Runner's Toolkit | Train Smarter. Run Stronger.</title>
 
 <style>
@@ -120,72 +120,83 @@ footer {
 
 <main class="container">
 
-  <!-- PACE CALCULATOR -->
-  <section class="calculator">
-    <h2 id="paceTitle">Running Pace Calculator</h2>
+<!-- PACE CALCULATOR -->
+<section class="calculator">
+  <h2 id="paceTitle">Running Pace Calculator</h2>
 
-    <label id="distanceLabel" for="distance">Distance (km)</label>
-    <input id="distance" type="number" min="0.01" step="any" placeholder="10">
+  <label id="distanceLabel" for="distance">Distance (km)</label>
+  <input id="distance" type="number" min="0.01" step="any" placeholder="10">
 
-    <label id="timeLabel" for="minutes">Time (minutes)</label>
-    <input id="minutes" type="number" min="0" placeholder="50">
+  <label id="timeLabel" for="minutes">Time (minutes)</label>
+  <input id="minutes" type="number" min="0" placeholder="50">
 
-    <label id="secondsLabel" for="seconds">Seconds</label>
-    <input id="seconds" type="number" min="0" max="59" placeholder="0">
+  <label id="secondsLabel" for="seconds">Seconds</label>
+  <input id="seconds" type="number" min="0" max="59" placeholder="0">
 
-    <button class="calc-btn" id="paceButton" onclick="calculatePace()">
-      Calculate Pace
-    </button>
+  <button class="calc-btn" id="paceButton" onclick="calculatePace()">Calculate Pace</button>
+  <div class="result" id="paceResult"></div>
+</section>
 
-    <div class="result" id="paceResult"></div>
-  </section>
+<!-- VMA CALCULATOR -->
+<section class="calculator">
+  <h2 id="vmaTitle">VMA Calculator</h2>
 
-  <!-- VMA CALCULATOR -->
-  <section class="calculator">
-    <h2 id="vmaTitle">VMA Calculator</h2>
+  <p id="vmaDescription">Enter the distance covered during a 6-minute test.</p>
 
-    <p id="vmaDescription">
-      Enter the distance covered during a 6-minute test.
-    </p>
+  <label id="vmaDistanceLabel" for="vmaDistance">Distance (meters)</label>
+  <input id="vmaDistance" type="number" min="1" placeholder="1400">
 
-    <label id="vmaDistanceLabel" for="vmaDistance">Distance (meters)</label>
-    <input id="vmaDistance" type="number" min="1" placeholder="1400">
+  <button class="calc-btn" id="vmaButton" onclick="calculateVMA()">Calculate VMA</button>
+  <div class="result" id="vmaResult"></div>
+</section>
 
-    <button class="calc-btn" id="vmaButton" onclick="calculateVMA()">
-      Calculate VMA
-    </button>
+<!-- RACE TIME PREDICTOR -->
+<section class="calculator">
+  <h2 id="raceTitle">Race Time Predictor</h2>
 
-    <div class="result" id="vmaResult"></div>
-  </section>
+  <p id="raceDescription">Enter a recent race result to predict your times over other distances.</p>
 
-  <!-- RACE TIME PREDICTOR -->
-  <section class="calculator">
-    <h2 id="raceTitle">Race Time Predictor</h2>
+  <label id="raceDistanceLabel" for="raceDistance">Your race distance</label>
+  <select id="raceDistance">
+    <option value="5">5 km</option>
+    <option value="10">10 km</option>
+    <option value="21.0975">Half Marathon</option>
+    <option value="42.195">Marathon</option>
+  </select>
 
-    <p id="raceDescription">
-      Enter a recent race result to predict your times over other distances.
-    </p>
+  <label id="raceMinutesLabel" for="raceMinutes">Time (minutes)</label>
+  <input id="raceMinutes" type="number" min="0" placeholder="50">
 
-    <label id="raceDistanceLabel" for="raceDistance">Your race distance</label>
-    <select id="raceDistance">
-      <option value="5">5 km</option>
-      <option value="10">10 km</option>
-      <option value="21.0975">Half Marathon</option>
-      <option value="42.195">Marathon</option>
-    </select>
+  <label id="raceSecondsLabel" for="raceSeconds">Seconds</label>
+  <input id="raceSeconds" type="number" min="0" max="59" placeholder="0">
 
-    <label id="raceMinutesLabel" for="raceMinutes">Time (minutes)</label>
-    <input id="raceMinutes" type="number" min="0" placeholder="50">
+  <button class="calc-btn" id="raceButton" onclick="calculateRace()">Predict Race Times</button>
+  <div class="result" id="raceResult"></div>
+</section>
 
-    <label id="raceSecondsLabel" for="raceSeconds">Seconds</label>
-    <input id="raceSeconds" type="number" min="0" max="59" placeholder="0">
+<!-- TRAINING PACE CALCULATOR -->
+<section class="calculator">
+  <h2 id="trainingTitle">Training Pace Calculator</h2>
 
-    <button class="calc-btn" id="raceButton" onclick="calculateRace()">
-      Predict Race Times
-    </button>
+  <p id="trainingDescription">Enter a recent race result to calculate your training paces.</p>
 
-    <div class="result" id="raceResult"></div>
-  </section>
+  <label id="trainingDistanceLabel" for="trainingDistance">Recent race distance</label>
+  <select id="trainingDistance">
+    <option value="5">5 km</option>
+    <option value="10">10 km</option>
+    <option value="21.0975">Half Marathon</option>
+    <option value="42.195">Marathon</option>
+  </select>
+
+  <label id="trainingMinutesLabel" for="trainingMinutes">Race time (minutes)</label>
+  <input id="trainingMinutes" type="number" min="0" placeholder="48">
+
+  <label id="trainingSecondsLabel" for="trainingSeconds">Seconds</label>
+  <input id="trainingSeconds" type="number" min="0" max="59" placeholder="0">
+
+  <button class="calc-btn" id="trainingButton" onclick="calculateTraining()">Calculate Training Paces</button>
+  <div class="result" id="trainingResult"></div>
+</section>
 
 </main>
 
@@ -200,7 +211,6 @@ let language = "en";
 function setLanguage(lang) {
   language = lang;
   const fr = lang === "fr";
-
   document.documentElement.lang = lang;
 
   const translations = {
@@ -225,19 +235,27 @@ function setLanguage(lang) {
     raceDistanceLabel: ["Your race distance", "Distance de votre course"],
     raceMinutesLabel: ["Time (minutes)", "Temps (minutes)"],
     raceSecondsLabel: ["Seconds", "Secondes"],
-    raceButton: ["Predict Race Times", "Prédire les temps"]
+    raceButton: ["Predict Race Times", "Prédire les temps"],
+    trainingTitle: ["Training Pace Calculator", "Calculateur d'allures d'entraînement"],
+    trainingDescription: [
+      "Enter a recent race result to calculate your training paces.",
+      "Entrez un résultat récent pour calculer vos allures d'entraînement."
+    ],
+    trainingDistanceLabel: ["Recent race distance", "Distance de la course récente"],
+    trainingMinutesLabel: ["Race time (minutes)", "Temps de course (minutes)"],
+    trainingSecondsLabel: ["Seconds", "Secondes"],
+    trainingButton: ["Calculate Training Paces", "Calculer les allures"]
   };
 
   Object.keys(translations).forEach(id => {
-    document.getElementById(id).textContent =
-      translations[id][fr ? 1 : 0];
+    document.getElementById(id).textContent = translations[id][fr ? 1 : 0];
   });
 
-  const options = document.getElementById("raceDistance").options;
-  options[0].text = "5 km";
-  options[1].text = "10 km";
-  options[2].text = fr ? "Semi-marathon" : "Half Marathon";
-  options[3].text = "Marathon";
+  [document.getElementById("raceDistance").options,
+   document.getElementById("trainingDistance").options].forEach(list => {
+    list[2].text = fr ? "Semi-marathon" : "Half Marathon";
+    list[3].text = "Marathon";
+  });
 
   document.querySelectorAll(".result").forEach(el => {
     el.style.display = "none";
@@ -255,9 +273,7 @@ function formatTime(totalSeconds) {
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
   const s = total % 60;
-
-  return h + ":" +
-    String(m).padStart(2, "0") + ":" +
+  return h + ":" + String(m).padStart(2, "0") + ":" +
     String(s).padStart(2, "0");
 }
 
@@ -265,7 +281,6 @@ function calculatePace() {
   const distance = Number(document.getElementById("distance").value);
   const minutes = Number(document.getElementById("minutes").value);
   const seconds = Number(document.getElementById("seconds").value || 0);
-
   const result = document.getElementById("paceResult");
   const total = minutes * 60 + seconds;
 
@@ -305,12 +320,9 @@ function calculateVMA() {
     "<strong>VMA:</strong> " + vma.toFixed(2) + " km/h<br>" +
     "<strong>" + (language === "fr" ? "Allure équivalente :" : "Equivalent pace:") +
     "</strong> " + formatPace(pace) + " min/km<br><br>" +
-
     "<strong>" + (language === "fr" ? "Repères indicatifs :" : "Indicative training ranges:") + "</strong><br>" +
-
     (language === "fr" ? "Endurance facile (65–75%) : " : "Easy running (65–75%): ") +
     (vma * 0.65).toFixed(1) + "–" + (vma * 0.75).toFixed(1) + " km/h<br>" +
-
     (language === "fr" ? "Intervalles (95–100%) : " : "Intervals (95–100%): ") +
     (vma * 0.95).toFixed(1) + "–" + vma.toFixed(1) + " km/h";
 
@@ -321,7 +333,6 @@ function calculateRace() {
   const distance = Number(document.getElementById("raceDistance").value);
   const minutes = Number(document.getElementById("raceMinutes").value);
   const seconds = Number(document.getElementById("raceSeconds").value || 0);
-
   const result = document.getElementById("raceResult");
   const total = minutes * 60 + seconds;
 
@@ -339,16 +350,13 @@ function calculateRace() {
     { name: "Marathon", km: 42.195 }
   ];
 
-  const exponent = 1.06;
-
   let html = "<strong>" +
     (language === "fr" ? "Temps estimés :" : "Predicted times:") +
     "</strong><br>";
 
   distances.forEach(race => {
-    const predicted = total * Math.pow(race.km / distance, exponent);
-    html += race.name + ": <strong>" + formatTime(predicted) +
-      "</strong><br>";
+    const predicted = total * Math.pow(race.km / distance, 1.06);
+    html += race.name + ": <strong>" + formatTime(predicted) + "</strong><br>";
   });
 
   html += "<br><small>" +
@@ -361,8 +369,92 @@ function calculateRace() {
   result.style.display = "block";
 }
 
+function calculateTraining() {
+  const distance = Number(document.getElementById("trainingDistance").value);
+  const minutes = Number(document.getElementById("trainingMinutes").value);
+  const seconds = Number(document.getElementById("trainingSeconds").value || 0);
+  const result = document.getElementById("trainingResult");
+  const total = minutes * 60 + seconds;
+  const timeMinutes = total / 60;
+
+  if (!Number.isFinite(minutes) || minutes < 0 ||
+      !Number.isFinite(seconds) || seconds < 0 ||
+      seconds >= 60 || total <= 0) {
+    alert(language === "fr" ? "Vérifiez votre temps." : "Please check your race time.");
+    return;
+  }
+
+  const velocity = distance * 1000 / timeMinutes;
+  const vo2 = -4.60 + 0.182258 * velocity +
+              0.000104 * velocity * velocity;
+
+  const fraction = 0.8 +
+    0.1894393 * Math.exp(-0.012778 * timeMinutes) +
+    0.2989558 * Math.exp(-0.1932605 * timeMinutes);
+
+  const vdot = vo2 / fraction;
+
+  if (!Number.isFinite(vdot) || vdot < 15 || vdot > 100) {
+    alert(language === "fr" ? "Résultat non valide." : "Invalid race result.");
+    return;
+  }
+
+  function paceAt(percent) {
+    const targetVO2 = vdot * percent;
+    const speed = (-0.182258 +
+      Math.sqrt(0.182258 * 0.182258 +
+      4 * 0.000104 * (targetVO2 + 4.60))) /
+      (2 * 0.000104);
+    return 60000 / speed;
+  }
+
+  function paceRange(low, high) {
+    return formatPace(paceAt(low)) + " – " +
+      formatPace(paceAt(high)) + " min/km";
+  }
+
+  const marathonTime = total * Math.pow(42.195 / distance, 1.06);
+  const marathonPace = marathonTime / 42.195;
+  const fr = language === "fr";
+
+  let html = "<strong>" +
+    (fr ? "Votre profil d'entraînement" : "Your Training Profile") +
+    "</strong><br>";
+
+  html += "<strong>VDOT:</strong> " + vdot.toFixed(1) + "<br><br>";
+
+  html += "<strong>" +
+    (fr ? "Allures recommandées :" : "Recommended Training Paces:") +
+    "</strong><br><br>";
+
+  html += (fr ? "Récupération :" : "Recovery Run:") +
+    " <strong>" + paceRange(0.60, 0.70) + "</strong><br>";
+
+  html += (fr ? "Endurance facile :" : "Easy Run:") +
+    " <strong>" + paceRange(0.65, 0.79) + "</strong><br>";
+
+  html += (fr ? "Seuil (Threshold) :" : "Threshold:") +
+    " <strong>" + paceRange(0.88, 0.92) + "</strong><br>";
+
+  html += (fr ? "Intervalles (Interval) :" : "Interval:") +
+    " <strong>" + paceRange(0.98, 1.00) + "</strong><br>";
+
+  html += (fr ? "Allure marathon estimée :" : "Estimated Marathon Pace:") +
+    " <strong>" + formatPace(marathonPace) +
+    " min/km</strong><br><br>";
+
+  html += "<small>" +
+    (fr
+      ? "Calcul basé sur le modèle VDOT de Daniels et une estimation de Riegel pour le marathon. Ces allures sont indicatives et doivent être adaptées à votre niveau, votre récupération et votre entraînement."
+      : "Based on the Daniels VDOT model and a Riegel marathon prediction. These paces are estimates and should be adjusted to your fitness, recovery and training experience.") +
+    "</small>";
+
+  result.innerHTML = html;
+  result.style.display = "block";
+}
+
 </script>
 
 </body>
-  </html>
-      
+                                          </html>
+  

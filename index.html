@@ -1,4 +1,4 @@
-
+Écriture
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://runnerslab.github.io/runners-toolkit/">
 <meta name="twitter:card" content="summary">
 
-<title>Free Running Calculators | Runner's Toolkit</title>
+<title>Runner's Toolkit | Free Running Calculators</title>
 
 <script type="application/ld+json">
 {
@@ -210,7 +210,7 @@ footer a {
   <p id="subtitle">Train Smarter. Run Stronger.</p>
 </header>
 
-<nav>
+<nav aria-label="Main navigation">
   <button class="lang active" id="englishButton"
     type="button" onclick="setLanguage('en')"
     aria-pressed="true">English</button>
@@ -360,7 +360,7 @@ const translations = {
 
 en: {
   title: "Free Running Calculators & Training Tools | Runner's Toolkit",
-  description: "Free running calculators for pace, VMA, race time predictions and training paces. Improve your running performance with Runner's Toolkit.",
+  description: "Free running calculators for pace, VMA, race time predictions and training paces.",
   ogTitle: "Runner's Toolkit | Free Running Calculators",
   ogDescription: "Free running tools to calculate pace, VMA, race predictions and training paces.",
 
@@ -436,7 +436,10 @@ en: {
   interval: "Interval:",
   marathonPace: "Estimated Marathon Pace:",
   trainingExplanation: "Indicative training paces estimated from your race performance. Adapt them to your fitness, recovery and training experience.",
-  perKm: "/km"
+  perKm: "/km",
+  rangeSeparator: "to",
+  min: "min",
+  hour: "h"
 },
 
 fr: {
@@ -517,7 +520,10 @@ fr: {
   interval: "Intervalles :",
   marathonPace: "Allure marathon estimée :",
   trainingExplanation: "Allures indicatives estimées à partir de votre performance en course. Adaptez-les à votre niveau, votre récupération et votre expérience.",
-  perKm: "/km"
+  perKm: "/km",
+  rangeSeparator: "à",
+  min: "min",
+  hour: "h"
 }
 
 };
@@ -549,8 +555,9 @@ const ariaTranslations = {
 };
 
 function setLanguage(lang) {
-  language = lang;
+  if (!translations[lang]) return;
 
+  language = lang;
   const t = translations[lang];
   const fr = lang === "fr";
 
@@ -562,7 +569,8 @@ function setLanguage(lang) {
   document.getElementById("ogDescription").content = t.ogDescription;
 
   translatedIds.forEach(id => {
-    document.getElementById(id).textContent = t[id];
+    const element = document.getElementById(id);
+    if (element) element.textContent = t[id];
   });
 
   document.getElementById("englishButton").classList.toggle("active", !fr);
@@ -624,16 +632,7 @@ function getRaceTime(minutesId, secondsId) {
     minutesInput.value.trim() === "" ||
     !Number.isFinite(minutes) ||
     minutes < 0 ||
-    secondsInput.value.trim() === "" && secondsInput.value !== "" ||
     !Number.isFinite(seconds) ||
     seconds < 0 ||
     seconds >= 60 ||
-    minutes * 60 + seconds <= 0
-  ) {
-    return null;
-  }
-
-  return minutes * 60 + seconds;
-}
-
-// 1
+    minute

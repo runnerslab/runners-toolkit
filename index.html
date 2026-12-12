@@ -29,20 +29,36 @@ header p { color: #b8c5d8; }
 nav {
   text-align: center;
   padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-button {
+button, .nav-link {
   cursor: pointer;
   border: none;
   border-radius: 8px;
   padding: 12px 18px;
   font-weight: bold;
+  font-size: 14px;
 }
 
-.lang {
+.lang, .nav-link {
   background: #263750;
   color: white;
   margin: 3px;
+}
+
+.nav-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.lang:hover, .nav-link:hover {
+  background: #42d6a4;
+  color: #102033;
 }
 
 .container {
@@ -103,6 +119,11 @@ footer {
   color: #9cabc0;
   font-size: 13px;
 }
+
+footer a {
+  color: #42d6a4;
+  text-decoration: none;
+}
 </style>
 </head>
 
@@ -116,11 +137,12 @@ footer {
 <nav>
   <button class="lang" onclick="setLanguage('en')">English</button>
   <button class="lang" onclick="setLanguage('fr')">Français</button>
+  <a href="about.html" class="nav-link" id="aboutLink">About</a>
+  <a href="contact.html" class="nav-link" id="contactLink">Contact</a>
 </nav>
 
 <main class="container">
 
-<!-- PACE CALCULATOR -->
 <section class="calculator">
   <h2 id="paceTitle">Running Pace Calculator</h2>
 
@@ -137,7 +159,6 @@ footer {
   <div class="result" id="paceResult"></div>
 </section>
 
-<!-- VMA CALCULATOR -->
 <section class="calculator">
   <h2 id="vmaTitle">VMA Calculator</h2>
 
@@ -150,7 +171,6 @@ footer {
   <div class="result" id="vmaResult"></div>
 </section>
 
-<!-- RACE TIME PREDICTOR -->
 <section class="calculator">
   <h2 id="raceTitle">Race Time Predictor</h2>
 
@@ -174,7 +194,6 @@ footer {
   <div class="result" id="raceResult"></div>
 </section>
 
-<!-- TRAINING PACE CALCULATOR -->
 <section class="calculator">
   <h2 id="trainingTitle">Training Pace Calculator</h2>
 
@@ -202,6 +221,11 @@ footer {
 
 <footer>
   Runner's Toolkit — Train Smarter. Run Stronger.
+  <br><br>
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a>
+  <br><br>
+  © 2026 Runner's Toolkit. All rights reserved.
 </footer>
 
 <script>
@@ -215,6 +239,8 @@ function setLanguage(lang) {
 
   const translations = {
     subtitle: ["Train Smarter. Run Stronger.", "Entraînez-vous mieux. Courez plus fort."],
+    aboutLink: ["About", "À propos"],
+    contactLink: ["Contact", "Contact"],
     paceTitle: ["Running Pace Calculator", "Calculateur d'allure"],
     distanceLabel: ["Distance (km)", "Distance (km)"],
     timeLabel: ["Time (minutes)", "Temps (minutes)"],
@@ -456,5 +482,5 @@ function calculateTraining() {
 </script>
 
 </body>
-                                          </html>
+  </html>
   

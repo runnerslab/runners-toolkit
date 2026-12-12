@@ -94,10 +94,49 @@ button, .nav-link {
   color: #102033;
 }
 
+
 .container {
   width: 92%;
-  max-width: 650px;
+  max-width: 850px;
   margin: 20px auto;
+}
+
+.calculator {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.calculator:hover {
+  border-color: #42d6a4;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #42d6a4;
+  outline-offset: 2px;
+}
+
+button {
+  transition: background 0.2s ease;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 94%;
+    margin: 12px auto;
+  }
+
+  .calculator {
+    padding: 18px;
+  }
+
+  header {
+    padding: 25px 12px;
+  }
+
+  button, .nav-link {
+    padding: 12px 14px;
+  }
+}
+  
 }
 
 .calculator {

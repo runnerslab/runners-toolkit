@@ -4,27 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
 
 <meta name="description" content="Free running calculators for pace, VMA, race time predictions and training paces. Improve your running performance with Runner's Toolkit.">
 
-<meta name="keywords" content="running calculator, pace calculator, VMA calculator, running training paces, marathon predictor, race time predictor">
-
 <meta name="author" content="Runner's Toolkit">
-
 <meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101827">
 
 <link rel="canonical" href="https://runnerslab.github.io/runners-toolkit/">
 
 <meta property="og:title" content="Runner's Toolkit | Free Running Calculators">
-
 <meta property="og:description" content="Free running tools to calculate pace, VMA, race predictions and training paces.">
-
 <meta property="og:type" content="website">
-
 <meta property="og:url" content="https://runnerslab.github.io/runners-toolkit/">
 
 <meta name="twitter:card" content="summary">
+
+<title>Free Running Calculators & Training Tools | Runner's Toolkit</title>
 
 <script type="application/ld+json">
 {
@@ -36,18 +32,22 @@
   "inLanguage": ["en", "fr"]
 }
 </script>
-  
-<title>Free Running Calculators & Training Tools | Runner's Toolkit</title>
-
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #101827;
   color: #f4f7fb;
+  line-height: 1.6;
 }
 
 header {
@@ -56,8 +56,14 @@ header {
   background: #17243a;
 }
 
-header h1 { color: #42d6a4; }
-header p { color: #b8c5d8; }
+header h1 {
+  color: #42d6a4;
+  font-size: 32px;
+}
+
+header p {
+  color: #b8c5d8;
+}
 
 nav {
   text-align: center;
@@ -94,6 +100,13 @@ button, .nav-link {
   color: #102033;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #42d6a4;
+  outline-offset: 3px;
+}
 
 .container {
   width: 92%;
@@ -102,52 +115,21 @@ button, .nav-link {
 }
 
 .calculator {
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  background: #1b2940;
+  padding: 24px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  border: 1px solid #34445d;
+  transition: border-color 0.2s ease;
 }
 
 .calculator:hover {
   border-color: #42d6a4;
 }
 
-input:focus, select:focus {
-  outline: 2px solid #42d6a4;
-  outline-offset: 2px;
+h2 {
+  color: #42d6a4;
 }
-
-button {
-  transition: background 0.2s ease;
-}
-
-@media (max-width: 600px) {
-  .container {
-    width: 94%;
-    margin: 12px auto;
-  }
-
-  .calculator {
-    padding: 18px;
-  }
-
-  header {
-    padding: 25px 12px;
-  }
-
-  button, .nav-link {
-    padding: 12px 14px;
-  }
-}
-  
-}
-
-.calculator {
-  background: #1b2940;
-  padding: 24px;
-  border-radius: 15px;
-  margin-bottom: 25px;
-  border: 1px solid #34445d;
-}
-
-h2 { color: #42d6a4; }
 
 label {
   display: block;
@@ -165,12 +147,21 @@ input, select {
   font-size: 17px;
 }
 
+input:focus, select:focus {
+  border-color: #42d6a4;
+}
+
 .calc-btn {
   width: 100%;
   margin-top: 20px;
   background: #42d6a4;
   color: #102033;
   font-size: 16px;
+  transition: background 0.2s ease;
+}
+
+.calc-btn:hover {
+  background: #31bd90;
 }
 
 .result {
@@ -183,7 +174,14 @@ input, select {
   overflow-wrap: break-word;
 }
 
-.result strong { color: #42d6a4; }
+.result strong {
+  color: #42d6a4;
+}
+
+.intro {
+  line-height: 1.8;
+  color: #d6dfeb;
+}
 
 footer {
   text-align: center;
@@ -196,6 +194,29 @@ footer a {
   color: #42d6a4;
   text-decoration: none;
 }
+
+@media (max-width: 600px) {
+  .container {
+    width: 94%;
+    margin: 12px auto;
+  }
+
+  .calculator {
+    padding: 18px;
+  }
+
+  header {
+    padding: 25px 12px;
+  }
+
+  header h1 {
+    font-size: 27px;
+  }
+
+  button, .nav-link {
+    padding: 12px 14px;
+  }
+}
 </style>
 </head>
 
@@ -207,53 +228,44 @@ footer a {
 </header>
 
 <nav>
-  <button class="lang" onclick="setLanguage('en')">English</button>
-  <button class="lang" onclick="setLanguage('fr')">Français</button>
+  <button class="lang" type="button" onclick="setLanguage('en')">English</button>
+  <button class="lang" type="button" onclick="setLanguage('fr')">Français</button>
   <a href="about.html" class="nav-link" id="aboutLink">About</a>
   <a href="contact.html" class="nav-link" id="contactLink">Contact</a>
 </nav>
 
 <main class="container">
-  
-<section class="calculator">
-  <h2>Free Running Calculators and Training Tools</h2>
 
-  <p>
-    Welcome to Runner's Toolkit, a free online platform
-    designed to help runners improve their performance.
-    Whether you are preparing for a 5K, 10K, half marathon
-    or marathon, our running calculators provide useful
-    information to support your training.
+<section class="calculator intro">
+  <h2 id="introTitle">Free Running Calculators and Training Tools</h2>
+
+  <p id="introText1">
+    Welcome to Runner's Toolkit, a free online platform designed to help runners improve their performance. Whether you are preparing for a 5K, 10K, half marathon or marathon, our running calculators provide useful information to support your training.
   </p>
 
-  <p>
-    Calculate your running pace, estimate your VMA,
-    predict race times and discover personalized
-    training paces. All tools are free and easy to use.
+  <p id="introText2">
+    Calculate your running pace, estimate your VMA, predict race times and discover personalized training paces. All tools are free and easy to use.
   </p>
 
-  <p>
-    Runner's Toolkit helps beginners and experienced
-    runners train smarter, monitor their progress
-    and reach their running goals.
+  <p id="introText3">
+    Runner's Toolkit helps beginners and experienced runners train smarter, monitor their progress and reach their running goals.
   </p>
 </section>
-  
 
 <section class="calculator">
   <h2 id="paceTitle">Running Pace Calculator</h2>
 
   <label id="distanceLabel" for="distance">Distance (km)</label>
-   <input id="distance" type="number" min="0.01" step="any" placeholder="10" aria-label="Running distance in kilometers">
+  <input id="distance" type="number" min="0.01" step="any" placeholder="10" aria-label="Running distance in kilometers">
 
   <label id="timeLabel" for="minutes">Time (minutes)</label>
-  <input id="minutes" type="number" min="0" placeholder="50">
+  <input id="minutes" type="number" min="0" placeholder="50" aria-label="Running time in minutes">
 
   <label id="secondsLabel" for="seconds">Seconds</label>
-  <input id="seconds" type="number" min="0" max="59" placeholder="0">
+  <input id="seconds" type="number" min="0" max="59" placeholder="0" aria-label="Additional seconds">
 
-  <button class="calc-btn" id="paceButton" onclick="calculatePace()">Calculate Pace</button>
-  <div class="result" id="paceResult"></div>
+  <button class="calc-btn" id="paceButton" type="button" onclick="calculatePace()">Calculate Pace</button>
+  <div class="result" id="paceResult" aria-live="polite"></div>
 </section>
 
 <section class="calculator">
@@ -262,10 +274,10 @@ footer a {
   <p id="vmaDescription">Enter the distance covered during a 6-minute test.</p>
 
   <label id="vmaDistanceLabel" for="vmaDistance">Distance (meters)</label>
-  <input id="vmaDistance" type="number" min="1" placeholder="1400">
+  <input id="vmaDistance" type="number" min="1" placeholder="1400" aria-label="Distance covered in meters during a six-minute test">
 
-  <button class="calc-btn" id="vmaButton" onclick="calculateVMA()">Calculate VMA</button>
-  <div class="result" id="vmaResult"></div>
+  <button class="calc-btn" id="vmaButton" type="button" onclick="calculateVMA()">Calculate VMA</button>
+  <div class="result" id="vmaResult" aria-live="polite"></div>
 </section>
 
 <section class="calculator">
@@ -274,7 +286,7 @@ footer a {
   <p id="raceDescription">Enter a recent race result to predict your times over other distances.</p>
 
   <label id="raceDistanceLabel" for="raceDistance">Your race distance</label>
-  <select id="raceDistance">
+  <select id="raceDistance" aria-label="Race distance">
     <option value="5">5 km</option>
     <option value="10">10 km</option>
     <option value="21.0975">Half Marathon</option>
@@ -282,13 +294,13 @@ footer a {
   </select>
 
   <label id="raceMinutesLabel" for="raceMinutes">Time (minutes)</label>
-  <input id="raceMinutes" type="number" min="0" placeholder="50">
+  <input id="raceMinutes" type="number" min="0" placeholder="50" aria-label="Race time in minutes">
 
   <label id="raceSecondsLabel" for="raceSeconds">Seconds</label>
-  <input id="raceSeconds" type="number" min="0" max="59" placeholder="0">
+  <input id="raceSeconds" type="number" min="0" max="59" placeholder="0" aria-label="Additional race seconds">
 
-  <button class="calc-btn" id="raceButton" onclick="calculateRace()">Predict Race Times</button>
-  <div class="result" id="raceResult"></div>
+  <button class="calc-btn" id="raceButton" type="button" onclick="calculateRace()">Predict Race Times</button>
+  <div class="result" id="raceResult" aria-live="polite"></div>
 </section>
 
 <section class="calculator">
@@ -297,7 +309,7 @@ footer a {
   <p id="trainingDescription">Enter a recent race result to calculate your training paces.</p>
 
   <label id="trainingDistanceLabel" for="trainingDistance">Recent race distance</label>
-  <select id="trainingDistance">
+  <select id="trainingDistance" aria-label="Recent race distance">
     <option value="5">5 km</option>
     <option value="10">10 km</option>
     <option value="21.0975">Half Marathon</option>
@@ -305,13 +317,13 @@ footer a {
   </select>
 
   <label id="trainingMinutesLabel" for="trainingMinutes">Race time (minutes)</label>
-  <input id="trainingMinutes" type="number" min="0" placeholder="48">
+  <input id="trainingMinutes" type="number" min="0" placeholder="48" aria-label="Recent race time in minutes">
 
   <label id="trainingSecondsLabel" for="trainingSeconds">Seconds</label>
-  <input id="trainingSeconds" type="number" min="0" max="59" placeholder="0">
+  <input id="trainingSeconds" type="number" min="0" max="59" placeholder="0" aria-label="Additional race seconds">
 
-  <button class="calc-btn" id="trainingButton" onclick="calculateTraining()">Calculate Training Paces</button>
-  <div class="result" id="trainingResult"></div>
+  <button class="calc-btn" id="trainingButton" type="button" onclick="calculateTraining()">Calculate Training Paces</button>
+  <div class="result" id="trainingResult" aria-live="polite"></div>
 </section>
 
 </main>
@@ -332,17 +344,41 @@ let language = "en";
 function setLanguage(lang) {
   language = lang;
   const fr = lang === "fr";
+
   document.documentElement.lang = lang;
 
   const translations = {
     subtitle: ["Train Smarter. Run Stronger.", "Entraînez-vous mieux. Courez plus fort."],
+
+    introTitle: [
+      "Free Running Calculators and Training Tools",
+      "Calculateurs de course à pied et outils d'entraînement gratuits"
+    ],
+
+    introText1: [
+      "Welcome to Runner's Toolkit, a free online platform designed to help runners improve their performance. Whether you are preparing for a 5K, 10K, half marathon or marathon, our running calculators provide useful information to support your training.",
+      "Bienvenue sur Runner's Toolkit, une plateforme gratuite conçue pour aider les coureurs à améliorer leurs performances. Que vous prépariez un 5 km, un 10 km, un semi-marathon ou un marathon, nos calculateurs vous accompagnent dans votre entraînement."
+    ],
+
+    introText2: [
+      "Calculate your running pace, estimate your VMA, predict race times and discover personalized training paces. All tools are free and easy to use.",
+      "Calculez votre allure, estimez votre VMA, prédisez vos temps de course et découvrez vos allures d'entraînement. Tous les outils sont gratuits et faciles à utiliser."
+    ],
+
+    introText3: [
+      "Runner's Toolkit helps beginners and experienced runners train smarter, monitor their progress and reach their running goals.",
+      "Runner's Toolkit aide les débutants et les coureurs expérimentés à mieux s'entraîner, suivre leurs progrès et atteindre leurs objectifs."
+    ],
+
     aboutLink: ["About", "À propos"],
     contactLink: ["Contact", "Contact"],
+
     paceTitle: ["Running Pace Calculator", "Calculateur d'allure"],
     distanceLabel: ["Distance (km)", "Distance (km)"],
     timeLabel: ["Time (minutes)", "Temps (minutes)"],
     secondsLabel: ["Seconds", "Secondes"],
     paceButton: ["Calculate Pace", "Calculer l'allure"],
+
     vmaTitle: ["VMA Calculator", "Calculateur VMA"],
     vmaDescription: [
       "Enter the distance covered during a 6-minute test.",
@@ -350,6 +386,7 @@ function setLanguage(lang) {
     ],
     vmaDistanceLabel: ["Distance (meters)", "Distance (mètres)"],
     vmaButton: ["Calculate VMA", "Calculer la VMA"],
+
     raceTitle: ["Race Time Predictor", "Prédicteur de temps de course"],
     raceDescription: [
       "Enter a recent race result to predict your times over other distances.",
@@ -359,6 +396,7 @@ function setLanguage(lang) {
     raceMinutesLabel: ["Time (minutes)", "Temps (minutes)"],
     raceSecondsLabel: ["Seconds", "Secondes"],
     raceButton: ["Predict Race Times", "Prédire les temps"],
+
     trainingTitle: ["Training Pace Calculator", "Calculateur d'allures d'entraînement"],
     trainingDescription: [
       "Enter a recent race result to calculate your training paces.",
@@ -374,8 +412,10 @@ function setLanguage(lang) {
     document.getElementById(id).textContent = translations[id][fr ? 1 : 0];
   });
 
-  [document.getElementById("raceDistance").options,
-   document.getElementById("trainingDistance").options].forEach(list => {
+  [
+    document.getElementById("raceDistance").options,
+    document.getElementById("trainingDistance").options
+  ].forEach(list => {
     list[2].text = fr ? "Semi-marathon" : "Half Marathon";
     list[3].text = "Marathon";
   });
@@ -386,8 +426,11 @@ function setLanguage(lang) {
 }
 
 function formatPace(totalSeconds) {
-  const min = Math.floor(totalSeconds / 60);
-  const sec = Math.round(totalSeconds % 60);
+  let rounded = Math.round(totalSeconds);
+
+  const min = Math.floor(rounded / 60);
+  const sec = rounded % 60;
+
   return min + ":" + String(sec).padStart(2, "0");
 }
 
@@ -396,14 +439,16 @@ function formatTime(totalSeconds) {
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
   const s = total % 60;
-  return h + ":" + String(m).padStart(2, "0") + ":" +
-    String(s).padStart(2, "0");
+
+  return h + ":" + String(m).padStart(2, "0") +
+    ":" + String(s).padStart(2, "0");
 }
 
 function calculatePace() {
   const distance = Number(document.getElementById("distance").value);
   const minutes = Number(document.getElementById("minutes").value);
   const seconds = Number(document.getElementById("seconds").value || 0);
+
   const result = document.getElementById("paceResult");
   const total = minutes * 60 + seconds;
 
@@ -443,9 +488,12 @@ function calculateVMA() {
     "<strong>VMA:</strong> " + vma.toFixed(2) + " km/h<br>" +
     "<strong>" + (language === "fr" ? "Allure équivalente :" : "Equivalent pace:") +
     "</strong> " + formatPace(pace) + " min/km<br><br>" +
+
     "<strong>" + (language === "fr" ? "Repères indicatifs :" : "Indicative training ranges:") + "</strong><br>" +
+
     (language === "fr" ? "Endurance facile (65–75%) : " : "Easy running (65–75%): ") +
     (vma * 0.65).toFixed(1) + "–" + (vma * 0.75).toFixed(1) + " km/h<br>" +
+
     (language === "fr" ? "Intervalles (95–100%) : " : "Intervals (95–100%): ") +
     (vma * 0.95).toFixed(1) + "–" + vma.toFixed(1) + " km/h";
 
@@ -456,6 +504,7 @@ function calculateRace() {
   const distance = Number(document.getElementById("raceDistance").value);
   const minutes = Number(document.getElementById("raceMinutes").value);
   const seconds = Number(document.getElementById("raceSeconds").value || 0);
+
   const result = document.getElementById("raceResult");
   const total = minutes * 60 + seconds;
 
@@ -496,6 +545,7 @@ function calculateTraining() {
   const distance = Number(document.getElementById("trainingDistance").value);
   const minutes = Number(document.getElementById("trainingMinutes").value);
   const seconds = Number(document.getElementById("trainingSeconds").value || 0);
+
   const result = document.getElementById("trainingResult");
   const total = minutes * 60 + seconds;
   const timeMinutes = total / 60;
@@ -508,6 +558,7 @@ function calculateTraining() {
   }
 
   const velocity = distance * 1000 / timeMinutes;
+
   const vo2 = -4.60 + 0.182258 * velocity +
               0.000104 * velocity * velocity;
 
@@ -524,10 +575,12 @@ function calculateTraining() {
 
   function paceAt(percent) {
     const targetVO2 = vdot * percent;
+
     const speed = (-0.182258 +
       Math.sqrt(0.182258 * 0.182258 +
       4 * 0.000104 * (targetVO2 + 4.60))) /
       (2 * 0.000104);
+
     return 60000 / speed;
   }
 

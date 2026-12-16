@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta id="metaDescription" name="description" content="Free running calculators and a worldwide running race calendar.">
+<meta name="author" content="Runner's Toolkit">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101827">
+<link rel="canonical" href="https://runnerslab.github.io/runners-toolkit/">
+<meta property="og:title" content="Runner's Toolkit">
+<meta property="og:description" content="Free running calculators and worldwide race calendar.">
+<meta property="og:type" content="website">
+<title>Runner's Toolkit | Running Tools & Race Calendar</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:#101827;color:#f4f7fb;line-height:1.6}
+button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;background:#17243a;border-bottom:1px solid #34445d;position:sticky;top:0;z-index:900}
+.topbar strong{color:#42d6a4;font-size:18px}.menu-toggle{background:#263750;color:white;font-size:25px;padding:6px 14px;border:0;border-radius:8px;cursor:pointer}
+.language-switch{display:flex;gap:5px}.lang{background:#263750;color:white;border:0;border-radius:7px;padding:9px 12px;cursor:pointer;font-weight:bold}.lang.active{background:#42d6a4;color:#102033}
+header{text-align:center;padding:35px 15px;background:#17243a}header h1{color:#42d6a4;font-size:32px;margin:0}header p{color:#b8c5d8;margin:8px 0 0}
+.side-menu{position:fixed;z-index:1001;top:0;left:0;width:min(310px,85vw);height:100%;padding:25px 16px;background:#17243a;border-right:1px solid #34445d;transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto;visibility:hidden}
+.side-menu.open{transform:translateX(0);visibility:visible}.side-menu h2{color:#42d6a4;margin-bottom:28px}
+.menu-item{display:flex;align-items:center;gap:12px;width:100%;margin:9px 0;padding:14px;color:white;background:#263750;text-decoration:none;text-align:left;border:0;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer}
+.menu-item:hover,.menu-item.selected{background:#42d6a4;color:#102033}.menu-future{margin-top:30px;color:#9cabc0;font-size:13px}
+.menu-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.65)}.menu-overlay.open{display:block}
+.container{width:92%;max-width:900px;margin:20px auto}.page-hidden{display:none!important}
+.calculator{background:#1b2940;padding:24px;border-radius:15px;margin-bottom:25px;border:1px solid #34445d}.calculator:hover{border-color:#42d6a4}
+h2{color:#42d6a4}.intro{color:#d6dfeb;line-height:1.8}label{display:block;margin:15px 0 7px;color:#d6dfeb}
+input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #53647c;background:#101827;color:white;font-size:16px}
+input:focus,select:focus{outline:2px solid #42d6a4;border-color:#42d6a4}button:focus-visible,a:focus-visible{outline:2px solid #42d6a4;outline-offset:3px}
+.calc-btn{width:100%;margin-top:20px;padding:13px;background:#42d6a4;color:#102033;font-size:16px;font-weight:bold;border:0;border-radius:8px;cursor:pointer}.calc-btn:hover{background:#31bd90}
+.result{display:none;margin-top:20px;padding:17px;background:#263750;border-radius:10px;line-height:1.9;overflow-wrap:break-word}.result strong{color:#42d6a4}.result p{margin:5px 0}
+.table-wrap{max-height:360px;overflow:auto}.result table{width:100%;border-collapse:collapse}.result th,.result td{padding:9px;text-align:left;border-bottom:1px solid #34445d}.result th{color:#42d6a4;background:#1b2940;position:sticky;top:0}
+.calendar-filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.calendar-status{color:#b8c5d8;font-size:14px;margin-top:14px}
+.race-card{background:#263750;border:1px solid #34445d;border-radius:10px;padding:16px;margin-top:14px}.race-card h3{color:#42d6a4;margin:0 0 8px}.race-card p{margin:5px 0}.race-card a{color:#42d6a4}.race-meta{font-size:13px;color:#b8c5d8}
+.status-tag{display:inline-block;margin:8px 5px 0 0;padding:4px 9px;border-radius:6px;background:#34445d;color:#fff;font-size:12px}.status-verified{background:#17694f}.status-tentative{background:#705a25}.status-cancelled{background:#793b42}
+.calendar-credit{font-size:12px;color:#9cabc0;margin-top:20px}.calendar-credit a{color:#42d6a4}
+footer{text-align:center;padding:25px;color:#9cabc0;font-size:13px}footer a{color:#42d6a4;text-decoration:none}
+@media(max-width:600px){.container{width:94%;margin:12px auto}.calculator{padding:18px}header{padding:25px 12px}header h1{font-size:27px}.calendar-filters{grid-template-columns:1fr}.topbar strong{font-size:15px}.lang{padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side-menu{transition:none}}
+</style>
+</head>
+<body>
+<div class="topbar">
+ <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sideMenu">☰</button>
+ <strong>Runner's Toolkit</strong>
+ <div class="language-switch"><button class="lang active" id="englishButton" type="button">EN</button><button class="lang" id="frenchButton" type="button">FR</button></div>
+</div>
+<div class="menu-overlay" id="menuOverlay"></div>
+<aside class="side-menu" id="sideMenu" aria-label="Main navigation" aria-hidden="true">
+ <h2>Runner's Toolkit</h2>
+ <button class="menu-item selected" id="menuCalculators" type="button"><span>🧮</span><span data-i18n="menuCalculators">Running Calculators</span></button>
+ <button class="menu-item" id="menuCalendar" type="button"><span>🌍</span><span data-i18n="menuCalendar">Global Race Calendar</span></button>
+ <a href="about.html" class="menu-item"><span>ℹ️</span><span data-i18n="menuAbout">About</span></a>
+ <a href="contact.html" class="menu-item"><span>✉️</span><span data-i18n="menuContact">Contact</span></a>
+ <p class="menu-future" data-i18n="menuFuture">More running tools coming soon...</p>
+</aside>
+<header><h1>Runner's Toolkit</h1><p id="subtitle">Train Smarter. Run Stronger.</p></header>
+<main class="container">
+<div id="calculatorsPage">
+<section class="calculator intro"><h2 id="introTitle">Free Running Calculators and Training Tools</h2>
+<p id="introText1">Welcome to Runner's Toolkit, a free online platform designed to help runners improve their performance.</p>
+<p id="introText2">Calculate your running pace, estimate your VMA, predict race times and discover personalized training paces.</p>
+<p id="introText3">Runner's Toolkit helps runners train smarter, monitor their progress and reach their goals.</p></section>
+<section class="calculator"><h2 id="paceTitle">Running Pace Calculator</h2>
+<label id="distanceLabel" for="distance">Distance</label><input id="distance" type="number" min="0.01" step="any" placeholder="10">
+<label id="unitLabel" for="paceUnit">Unit</label><select id="paceUnit"><option value="km">Kilometers (km)</option><option value="mi">Miles (mi)</option></select>
+<label id="timeLabel" for="minutes">Time (minutes)</label><input id="minutes" type="number" min="0" placeholder="50">
+<label id="secondsLabel" for="seconds">Seconds</label><input id="seconds" type="number" min="0" max="59" placeholder="0">
+<button class="calc-btn" id="paceButton">Calculate Pace</button><div class="result" id="paceResult" aria-live="polite"></div></section>
+<section class="calculator"><h2 id="vmaTitle">VMA Calculator</h2><p id="vmaDescription">Enter the distance covered during a 6-minute test.</p>
+<label id="vmaDistanceLabel" for="vmaDistance">Distance (meters)</label><input id="vmaDistance" type="number" min="1" placeholder="1400">
+<button class="calc-btn" id="vmaButton">Calculate VMA</button><div class="result" id="vmaResult" aria-live="polite"></div></section>
+<section class="calculator"><h2 id="raceTitle">Race Time Predictor</h2><p id="raceDescription">Enter a recent race result to predict your times over other distances.</p>
+<label id="raceDistanceLabel" for="raceDistance">Your race distance</label><select id="raceDistance"><option value="5">5 km</option><option value="10">10 km</option><option value="21.0975">Half Marathon</option><option value="42.195">Marathon</option></select>
+<label id="raceMinutesLabel" for="raceMinutes">Time (minutes)</label><input id="raceMinutes" type="number" min="0" placeholder="50"><label id="raceSecondsLabel" for="raceSeconds">Seconds</label><input id="raceSeconds" type="number" min="0" max="59" placeholder="0">
+<button class="calc-btn" id="raceButton">Predict Race Times</button><div class="result" id="raceResult" aria-live="polite"></div></section>
+<section class="calculator"><h2 id="trainingTitle">Training Pace Calculator</h2><p id="trainingDescription">Enter a recent race result to calculate your training paces.</p>
+<label id="trainingDistanceLabel" for="trainingDistance">Recent race distance</label><select id="trainingDistance"><option value="5">5 km</option><option value="10">10 km</option><option value="21.0975">Half Marathon</option><option value="42.195">Marathon</option></select>
+<label id="trainingMinutesLabel" for="trainingMinutes">Race time (minutes)</label><input id="trainingMinutes" type="number" min="0" placeholder="48"><label id="trainingSecondsLabel" for="trainingSeconds">Seconds</label><input id="trainingSeconds" type="number" min="0" max="59" placeholder="0">
+<button class="calc-btn" id="trainingButton">Calculate Training Paces</button><div class="result" id="trainingResult" aria-live="polite"></div></section>
+<section class="calculator"><h2 id="splitsTitle">Race Splits Table</h2><p id="splitsDescription">Get your kilometer-by-kilometer splits at an even pace.</p>
+<label id="splitsDistanceLabel" for="splitsDistance">Race distance</label><select id="splitsDistance"><option value="5">5 km</option><option value="10">10 km</option><option value="21.0975">Half Marathon</option><option value="42.195">Marathon</option></select>
+<label id="splitsMinutesLabel" for="splitsMinutes">Target time (minutes)</label><input id="splitsMinutes" type="number" min="0" placeholder="50"><label id="splitsSecondsLabel" for="splitsSeconds">Seconds</label><input id="splitsSeconds" type="number" min="0" max="59" placeholder="0">
+<button class="calc-btn" id="splitsButton">Generate Splits</button><div class="result" id="splitsResult" aria-live="polite"></div></section>
+<section class="calculator"><h2 id="hrTitle">Heart Rate Zones Calculator</h2><p id="hrDescription">Enter your age or measured maximum heart rate.</p>
+<label id="hrAgeLabel" for="hrAge">Age (years)</label><input id="hrAge" type="number" min="10" max="100" placeholder="30">
+<label id="hrMaxLabel" for="hrMax">Measured maximum heart rate (optional)</label><input id="hrMax" type="number" min="120" max="230" placeholder="190">
+<button class="calc-btn" id="hrButton">Calculate Zones</button><div class="result" id="hrResult" aria-live="polite"></div></section>
+</div>
+<section id="calendarPage" class="page-hidden"><div class="calculator">
+<h2 id="calendarTitle">🌍 Global Race Calendar</h2><p id="calendarDescription">Discover running events around the world: road, trail, track, ultra and more.</p>
+<label id="searchRaceLabel" for="raceSearch">Search race, city or event</label><input id="raceSearch" type="search" maxlength="120" placeholder="Search race, city or event...">
+<div class="calendar-filters">
+<div><label id="distanceFilterLabel" for="raceDistanceFilter">Distance</label><select id="raceDistanceFilter"><option value="">All distances</option><option value="5k">5K</option><option value="10k">10K</option><option value="half">Half Marathon</option><option value="marathon">Marathon</option><option value="ultra">Ultra</option><option value="other">Other</option></select></div>
+<div><label id="surfaceFilterLabel" for="raceSurfaceFilter">Race type</label><select id="raceSurfaceFilter"><option value="">All types</option><option value="road">Road</option><option value="trail">Trail</option><option value="track">Track</option><option value="mixed">Mixed</option></select></div>
+<div><label id="countryFilterLabel" for="raceCountry">Country code</label><input id="raceCountry" maxlength="2" placeholder="FR, TN, US..."></div>
+<div><label id="fromDateLabel" for="raceFrom">From</label><input id="raceFrom" type="date"></div>
+<div><label id="toDateLabel" for="raceTo">To</label><input id="raceTo" type="date"></div>
+</div>
+<button class="calc-btn" id="searchRacesButton">Search Races</button>
+<p id="raceStatus" class="calendar-status" aria-live="polite">Search for upcoming races worldwide.</p><div id="raceResults"></div>
+<button class="calc-btn" id="loadMoreRaces" style="display:none">Load More</button>
+<p class="calendar-credit">Race data by <a href="https://getcoachsteve.com/races" target="_blank" rel="noopener">coach steve</a>, CC BY 4.0.<br><span id="verifyNote">Please verify dates and registration with the race organizer.</span></p>
+</div></section>
+</main>
+<footer><span id="footerSlogan">Runner's Toolkit — Train Smarter. Run Stronger.</span><br><br><a href="about.html" id="footerAbout">About</a> | <a href="contact.html" id="footerContact">Contact</a><br><br><span id="copyright">© 2026 Runner's Toolkit. All rights reserved.</span></footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let language="en", raceOffset=0, raceMore=false, raceBusy=false;
+const translations={
+en:{
+subtitle:"Train Smarter. Run Stronger.",menuCalculators:"Running Calculators",menuCalendar:"Global Race Calendar",menuAbout:"About",menuContact:"Contact",menuFuture:"More running tools coming soon...",
+introTitle:"Free Running Calculators and Training Tools",introText1:"Welcome to Runner's Toolkit, a free online platform designed to help runners improve their performance. Whether you are preparing for a 5K, 10K, half marathon or marathon, our running calculators provide useful information to support your training.",introText2:"Calculate your running pace, estimate your VMA, predict race times and discover personalized training paces. All tools are free and easy to use.",introText3:"Runner's Toolkit helps beginners and experienced runners train smarter, monitor their progress and reach their running goals.",
+paceTitle:"Running Pace Calculator",distanceLabel:"Distance",unitLabel:"Unit",timeLabel:"Time (minutes)",secondsLabel:"Seconds",paceButton:"Calculate Pace",vmaTitle:"VMA Calculator",vmaDescription:"Enter the distance covered during a 6-minute test.",vmaDistanceLabel:"Distance (meters)",vmaButton:"Calculate VMA",raceTitle:"Race Time Predictor",raceDescription:"Enter a recent race result to predict your times over other distances.",raceDistanceLabel:"Your race distance",raceMinutesLabel:"Time (minutes)",raceSecondsLabel:"Seconds",raceButton:"Predict Race Times",trainingTitle:"Training Pace Calculator",trainingDescription:"Enter a recent race result to calculate your training paces.",trainingDistanceLabel:"Recent race distance",trainingMinutesLabel:"Race time (minutes)",trainingSecondsLabel:"Seconds",trainingButton:"Calculate Training Paces",splitsTitle:"Race Splits Table",splitsDescription:"Choose a distance and target time to get your kilometer-by-kilometer splits.",splitsDistanceLabel:"Race distance",splitsMinutesLabel:"Target time (minutes)",splitsSecondsLabel:"Seconds",splitsButton:"Generate Splits",hrTitle:"Heart Rate Zones Calculator",hrDescription:"Enter your age or measured maximum heart rate to get your five training zones.",hrAgeLabel:"Age (years)",hrMaxLabel:"Measured maximum heart rate (optional)",hrButton:"Calculate Zones",
+calendarTitle:"🌍 Global Race Calendar",calendarDescription:"Discover running events around the world: road, trail, track, ultra and more.",searchRaceLabel:"Search race, city or event",distanceFilterLabel:"Distance",surfaceFilterLabel:"Race type",countryFilterLabel:"Country code",fromDateLabel:"From",toDateLabel:"To",searchRacesButton:"Search Races",loadMore:"Load More",searchPrompt:"Search for upcoming races worldwide.",searching:"Searching for races...",noRaces:"No races found with these filters.",loaded:"Race results loaded.",apiError:"Could not load races. Please try again later.",invalidDates:"Please check the selected dates. The date range cannot exceed 800 days.",invalidCountry:"Use a two-letter country code, for example FR or TN.",verifyNote:"Please verify dates and registration with the race organizer.",
+pace:"Pace:",speed:"Speed:",vmaResult:"Your estimated VMA:",predicted:"Predicted times:",five:"5 km:",ten:"10 km:",half:"Half Marathon:",marathon:"Marathon:",raceNote:"Indicative estimate using the Riegel formula. Actual results depend on endurance and preparation.",profile:"Your Training Profile",recommended:"Recommended Training Paces:",recovery:"Recovery Run:",easyRun:"Easy Run:",threshold:"Threshold:",interval:"Interval:",marathonPace:"Estimated Marathon Pace:",trainingNote:"Indicative training paces. Adapt them to your fitness and recovery.",requiredPace:"Required pace:",colDistance:"Distance",colTime:"Time",finish:"Finish",splitNote:"Even-pace splits. Adapt your pace to the course and conditions.",hrMax:"Maximum heart rate:",bpm:"bpm",zone1:"Zone 1 – Very easy (50–60%):",zone2:"Zone 2 – Easy endurance (60–70%):",zone3:"Zone 3 – Moderate (70–80%):",zone4:"Zone 4 – Threshold (80–90%):",zone5:"Zone 5 – Maximum effort (90–100%):",measured:"(measured value)",estimated:"(estimated with Tanaka formula)",hrNote:"Indicative zones. Individual heart rates vary; use them as a guide.",error:"Please check your values.",footerSlogan:"Runner's Toolkit — Train Smarter. Run Stronger.",copyright:"© 2026 Runner's Toolkit. All rights reserved.",confirmed:"Date confirmed",tentative:"Expected date",official:"Official website",distanceWord:"Distances",location:"Location",registration:"Registration",unknown:"Not specified"
+},
+fr:{
+subtitle:"Entraînez-vous mieux. Courez plus fort.",menuCalculators:"Calculateurs de course",menuCalendar:"Calendrier mondial des courses",menuAbout:"À propos",menuContact:"Contact",menuFuture:"D'autres outils arrivent bientôt...",
+introTitle:"Calculateurs et outils d'entraînement gratuits",introText1:"Bienvenue sur Runner's Toolkit, une plateforme gratuite conçue pour aider les coureurs à améliorer leurs performances. Que vous prépariez un 5 km, un 10 km, un semi-marathon ou un marathon, nos calculateurs vous accompagnent dans votre entraînement.",introText2:"Calculez votre allure, estimez votre VMA, prédisez vos temps de course et découvrez vos allures d'entraînement personnalisées. Tous les outils sont gratuits et faciles à utiliser.",introText3:"Runner's Toolkit aide les débutants et les coureurs expérimentés à mieux s'entraîner, suivre leurs progrès et atteindre leurs objectifs.",
+paceTitle:"Calculateur d'allure",distanceLabel:"Distance",unitLabel:"Unité",timeLabel:"Temps (minutes)",secondsLabel:"Secondes",paceButton:"Calculer l'allure",vmaTitle:"Calculateur de VMA",vmaDescription:"Entrez la distance parcourue pendant un test de 6 minutes.",vmaDistanceLabel:"Distance (mètres)",vmaButton:"Calculer la VMA",raceTitle:"Prédicteur de temps de course",raceDescription:"Entrez un résultat récent pour prédire vos temps sur d'autres distances.",raceDistanceLabel:"Distance de la course",raceMinutesLabel:"Temps (minutes)",raceSecondsLabel:"Secondes",raceButton:"Prédire les temps",trainingTitle:"Calculateur d'allures d'entraînement",trainingDescription:"Entrez un résultat récent pour calculer vos allures d'entraînement.",trainingDistanceLabel:"Distance récente",trainingMinutesLabel:"Temps de course (minutes)",trainingSecondsLabel:"Secondes",trainingButton:"Calculer les allures",splitsTitle:"Tableau des temps de passage",splitsDescription:"Choisissez une distance et un temps cible pour obtenir vos temps de passage par kilomètre.",splitsDistanceLabel:"Distance de course",splitsMinutesLabel:"Temps cible (minutes)",splitsSecondsLabel:"Secondes",splitsButton:"Générer les temps",hrTitle:"Calculateur des zones cardiaques",hrDescription:"Entrez votre âge ou votre fréquence cardiaque maximale mesurée.",hrAgeLabel:"Âge (années)",hrMaxLabel:"Fréquence cardiaque maximale mesurée (facultatif)",hrButton:"Calculer les zones",
+calendarTitle:"🌍 Calendrier mondial des courses",calendarDescription:"Découvrez des courses dans le monde entier : route, trail, piste, ultra et plus encore.",searchRaceLabel:"Rechercher une course, une ville ou un événement",distanceFilterLabel:"Distance",surfaceFilterLabel:"Type de course",countryFilterLabel:"Code pays",fromDateLabel:"À partir du",toDateLabel:"Jusqu'au",searchRacesButton:"Rechercher des courses",loadMore:"Afficher plus",searchPrompt:"Recherchez les prochaines courses dans le monde.",searching:"Recherche des courses...",noRaces:"Aucune course trouvée avec ces filtres.",loaded:"Résultats des courses chargés.",apiError:"Impossible de charger les courses. Réessayez plus tard.",invalidDates:"Vérifiez les dates. La période ne peut pas dépasser 800 jours.",invalidCountry:"Utilisez un code pays de deux lettres, par exemple FR ou TN.",verifyNote:"Vérifiez les dates et les inscriptions auprès de l'organisateur.",
+pace:"Allure :",speed:"Vitesse :",vmaResult:"Votre VMA estimée :",predicted:"Temps prédits :",five:"5 km :",ten:"10 km :",half:"Semi-marathon :",marathon:"Marathon :",raceNote:"Estimation indicative avec la formule de Riegel. Le résultat réel dépend de l'endurance et de la préparation.",profile:"Votre profil d'entraînement",recommended:"Allures d'entraînement recommandées :",recovery:"Footing de récupération :",easyRun:"Endurance fondamentale :",threshold:"Seuil :",interval:"Fractionné :",marathonPace:"Allure marathon estimée :",trainingNote:"Allures indicatives. Adaptez-les à votre forme et à votre récupération.",requiredPace:"Allure requise :",colDistance:"Distance",colTime:"Temps",finish:"Arrivée",splitNote:"Passages à allure régulière. Adaptez votre rythme au parcours et aux conditions.",hrMax:"Fréquence cardiaque maximale :",bpm:"bpm",zone1:"Zone 1 – Très facile (50–60 %) :",zone2:"Zone 2 – Endurance facile (60–70 %) :",zone3:"Zone 3 – Modérée (70–80 %) :",zone4:"Zone 4 – Seuil (80–90 %) :",zone5:"Zone 5 – Effort maximal (90–100 %) :",measured:"(valeur mesurée)",estimated:"(estimée avec la formule de Tanaka)",hrNote:"Zones indicatives. La fréquence cardiaque varie selon les personnes.",error:"Veuillez vérifier vos valeurs.",footerSlogan:"Runner's Toolkit — Entraînez-vous mieux. Courez plus fort.",copyright:"© 2026 Runner's Toolkit. Tous droits réservés.",confirmed:"Date confirmée",tentative:"Date prévisionnelle",official:"Site officiel",distanceWord:"Distances",location:"Lieu",registration:"Inscriptions",unknown:"Non précisé"
+}
+};
+const textIds=["subtitle","introTitle","introText1","introText2","introText3","paceTitle","distanceLabel","unitLabel","timeLabel","secondsLabel","paceButton","vmaTitle","vmaDescription","vmaDistanceLabel","vmaButton","raceTitle","raceDescription","raceDistanceLabel","raceMinutesLabel","raceSecondsLabel","raceButton","trainingTitle","trainingDescription","trainingDistanceLabel","trainingMinutesLabel","trainingSecondsLabel","trainingButton","splitsTitle","splitsDescription","splitsDistanceLabel","splitsMinutesLabel","splitsSecondsLabel","splitsButton","hrTitle","hrDescription","hrAgeLabel","hrMaxLabel","hrButton","calendarTitle","calendarDescription","searchRaceLabel","distanceFilterLabel","surfaceFilterLabel","countryFilterLabel","fromDateLabel","toDateLabel","searchRacesButton","verifyNote","footerSlogan","copyright"];
+function setLanguage(lang){
+ language=lang==="fr"?"fr":"en";document.documentElement.lang=language;
+ const t=translations[language];
+ textIds.forEach(id=>{if($(id)&&t[id])$(id).textContent=t[id]});
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(t[key])el.textContent=t[key]});
+ $("englishButton").classList.toggle("active",language==="en");$("frenchButton").classList.toggle("active",language==="fr");
+ $("raceSearch").placeholder=language==="fr"?"Rechercher une course, une ville...":"Search race, city or event...";
+ $("raceCountry").placeholder=language==="fr"?"FR, TN, US...":"FR, TN, US...";
+ $("raceStatus").textContent=t.searchPrompt;
+ $("metaDescription").content=language==="fr"?"Calculateurs de course gratuits et calendrier mondial des courses.":"Free running calculators and a worldwide running race calendar.";
+}
+function toggleMenu(){const open=!$("sideMenu").classList.contains("open");$("sideMenu").classList.toggle("open",open);$("menuOverlay").classList.toggle("open",open);$("menuToggle").setAttribute("aria-expanded",String(open));$("sideMenu").setAttribute("aria-hidden",String(!open));}
+function closeMenu(){$("sideMenu").classList.remove("open");$("menuOverlay").classList.remove("open");$("menuToggle").setAttribute("aria-expanded","false");$("sideMenu").setAttribute("aria-hidden","true");}
+function showPage(page,button){$("calculatorsPage").classList.toggle("page-hidden",page!=="calculatorsPage");$("calendarPage").classList.toggle("page-hidden",page!=="calendarPage");$("menuCalculators").classList.toggle("selected",page==="calculatorsPage");$("menuCalendar").classList.toggle("selected",page==="calendarPage");closeMenu();window.scrollTo({top:0,behavior:"smooth"});if(page==="calendarPage"&&!$("raceFrom").value)setDefaultDates();}
+function setDefaultDates(){const now=new Date();const later=new Date(now);later.setDate(later.getDate()+365);$("raceFrom").value=toISO(now);$("raceTo").value=toISO(later);}
+function toISO(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function fmtTime(totalSeconds){if(!Number.isFinite(totalSeconds)||totalSeconds<0)return "—";const s=Math.round(totalSeconds),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`:`${m}:${String(r).padStart(2,"0")}`;}
+function paceFmt(sec){const m=Math.floor(sec/60),s=Math.round(sec%60);return `${m}:${String(s).padStart(2,"0")}`;}
+function showResult(id,html){$(id).innerHTML=html;$(id).style.display="block";}
+function getTime(minId,secId){const m=Number($(minId).value),s=Number($(secId).value);if($(minId).value===""||!Number.isFinite(m)||m<0||!Number.isFinite(s)||s<0||s>59||m*60+s<=0)throw Error("time");return m*60+s;}
+function calculatePace(){try{const d=Number($("distance").value),unit=$("paceUnit").value,t=getTime("minutes","seconds");if(!Number.isFinite(d)||d<=0)throw Error("distance");const pace=t/d;const kmPace=unit==="km"?pace:pace/1.609344;showResult("paceResult",`<p><strong>${translations[language].pace}</strong> ${paceFmt(pace)} /${unit}</p><p><strong>${translations[language].speed}</strong> ${(3600/(unit==="km"?pace:pace/1.609344)).toFixed(2)} km/h</p><p><strong>${translations[language].equivalent||"Equivalent pace:"}</strong> ${paceFmt(kmPace)} /km</p>`);}catch(e){showResult("paceResult",translations[language].error);}}
+function calculateVMA(){const d=Number($("vmaDistance").value);if(!Number.isFinite(d)||d<=0){showResult("vmaResult",translations[language].error);return;}const v=d/100;showResult("vmaResult",`<p><strong>${translations[language].vmaResult}</strong> ${v.toFixed(2)} km/h</p><p>${translations[language].pace} ${paceFmt(3600/v)} /km</p>`);}
+const distNames=[["five",5],["ten",10],["half",21.0975],["marathon",42.195]];
+function predict(baseDist,baseTime,target){return baseTime*Math.pow(target/baseDist,1.06);}
+function calculateRace(){try{const d=Number($("raceDistance").value),t=getTime("raceMinutes","raceSeconds"),tr=translations[language];let h=`<p><strong>${tr.predicted}</strong></p>`;distNames.forEach(([key,km])=>{h+=`<p><strong>${tr[key]}</strong> ${fmtTime(predict(d,t,km))}</p>`});h+=`<p>${tr.raceNote}</p>`;showResult("raceResult",h);}catch(e){showResult("raceResult",translations[language].error);}}
+function calculateTraining(){try{const d=Number($("trainingDistance").value),t=getTime("trainingMinutes","trainingSeconds"),speed=d/(t/3600),tr=translations[language];const paces=[["recovery",1.35],["easyRun",1.18],["threshold",.98],["interval",.88],["marathonPace",1.08]];let h=`<p><strong>${tr.profile}</strong></p><p><strong>${tr.recommended}</strong></p>`;paces.forEach(([key,f])=>{const pace=3600/(speed*f);h+=`<p><strong>${tr[key]}</strong> ${paceFmt(pace)} /km</p>`});h+=`<p>${tr.trainingNote}</p>`;showResult("trainingResult",h);}catch(e){showResult("trainingResult",translations[language].error);}}
+function calculateSplits(){try{const d=Number($("splitsDistance").value),t=getTime("splitsMinutes","splitsSeconds"),tr=translations[language],pace=t/d;let rows="";for(let km=1;km<=Math.floor(d);km++)rows+=`<tr><td>${km} km</td><td>${fmtTime(pace*km)}</td></tr>`;if(d%1>0.001)rows+=`<tr><td>${d.toFixed(3)} km</td><td>${fmtTime(t)}</td></tr>`;showResult("splitsResult",`<p><strong>${tr.requiredPace}</strong> ${paceFmt(pace)} /km</p><div class="table-wrap"><table><thead><tr><th>${tr.colDistance}</th><th>${tr.colTime}</th></tr></thead><tbody>${rows}</tbody></table></div><p>${tr.splitNote}</p>`);}catch(e){showResult("splitsResult",translations[language].error);}}
+function calculateHeartRate(){const age=Number($("hrAge").value),measured=$("hrMax").value.trim(),max=measured?Number(measured):(208-.7*age),tr=translations[language];if(!Number.isFinite(max)||max<100||max>240||(!measured&&(!Number.isFinite(age)||age<10||age>100))){showResult("hrResult",tr.error);return;}let h=`<p><strong>${tr.hrMax}</strong> ${Math.round(max)} ${tr.bpm} ${measured?tr.measured:tr.estimated}</p>`;[[.5,.6,"zone1"],[.6,.7,"zone2"],[.7,.8,"zone3"],[.8,.9,"zone4"],[.9,1,"zone5"]].forEach(([a,b,k])=>h+=`<p><strong>${tr[k]}</strong> ${Math.round(max*a)}–${Math.round(max*b)} ${tr.bpm}</p>`);h+=`<p>${tr.hrNote}</p>`;showResult("hrResult",h);}
+const api="https://getcoachsteve.com/api/races/v1/search";
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function formatDate(s){if(!s)return translations[language].unknown;const d=new Date(`${s}T00:00:00`);return Number.isNaN(d.getTime())?s:d.toLocaleDateString(language==="fr"?"fr-FR":"en-GB",{day:"numeric",month:"short",year:"numeric"});}
+function renderRace(item){const series=item.series||{},edition=item.edition||{},loc=series.location||{},events=Array.isArray(edition.events)?edition.events:[];const name=series.name||"Running event";const city=[loc.city,loc.region,loc.country_code].filter(Boolean).join(", ");const dists=[...new Set(events.map(e=>e.name||e.distance_family||"").filter(Boolean))];const date=edition.start_date||series.next_edition?.start_date||"";const status=String(edition.date_status||"").toLowerCase();const state=String(edition.status||"").toLowerCase();const tr=translations[language];let tags=`<span class="status-tag ${status==="confirmed"?"status-verified":"status-tentative"}">${status==="confirmed"?tr.confirmed:tr.tentative}</span>`;if(state)tags+=`<span class="status-tag">${escapeHTML(state)}</span>`;const url=series.url||series.official_website||"";return `<article class="race-card"><h3>${escapeHTML(name)}</h3><p><strong>${formatDate(date)}</strong>${edition.end_date&&edition.end_date!==date?" – "+formatDate(edition.end_date):""}</p><p>${escapeHTML(city||tr.unknown)}</p>${dists.length?`<p><strong>${tr.distanceWord}:</strong> ${escapeHTML(dists.join(", "))}</p>`:""}${tags}${url?`<p><a href="${escapeHTML(url)}" target="_blank" rel="noopener">${tr.official}</a></p>`:""}</article>`;}
+async function searchRaces(reset=true){if(raceBusy)return;if(reset){raceOffset=0;raceMore=false;$("raceResults").innerHTML="";}const tr=translations[language],from=$("raceFrom").value,to=$("raceTo").value,country=$("raceCountry").value.trim().toUpperCase();if(!from||!to||new Date(to)<new Date(from)||((new Date(to)-new Date(from))/86400000)>800){$("raceStatus").textContent=tr.invalidDates;return;}if(country&&!/^[A-Z]{2}$/.test(country)){$("raceStatus").textContent=tr.invalidCountry;return;}
+const params=new URLSearchParams({discipline:"running",from,to,sort:"date",limit:"25",offset:String(raceOffset)});const q=$("raceSearch").value.trim(),distance=$("raceDistanceFilter").value,surface=$("raceSurfaceFilter").value;if(q)params.set("query",q);if(country)params.set("country",country);if(distance)params.set("distance",distance);if(surface)params.set("surface",surface);
+raceBusy=true;$("searchRacesButton").disabled=true;$("raceStatus").textContent=tr.searching;
+try{const response=await fetch(`${api}?${params.toString()}`,{headers:{Accept:"application/json"}});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();const results=Array.isArray(data.results)?data.results:[];if(results.length){$("raceResults").insertAdjacentHTML("beforeend",results.map(renderRace).join(""));}else if(reset){$("raceStatus").textContent=tr.noRaces;}
+raceMore=Boolean(data.more);raceOffset+=results.length;$("loadMoreRaces").style.display=raceMore?"block":"none";if(results.length)$("raceStatus").textContent=`${tr.loaded} (${raceOffset})`;}catch(err){$("raceStatus").textContent=tr.apiError;}finally{raceBusy=false;$("searchRacesButton").disabled=false;}}
+function loadMoreRaces(){searchRaces(false);}
+$("menuToggle").addEventListener("click",toggleMenu);$("menuOverlay").addEventListener("click",closeMenu);$("menuCalculators").addEventListener("click",()=>showPage("calculatorsPage"));$("menuCalendar").addEventListener("click",()=>showPage("calendarPage"));
+$("englishButton").addEventListener("click",()=>setLanguage("en"));$("frenchButton").addEventListener("click",()=>setLanguage("fr"));
+$("paceButton").addEventListener("click",calculatePace);$("vmaButton").addEventListener("click",calculateVMA);$("raceButton").addEventListener("click",calculateRace);$("trainingButton").addEventListener("click",calculateTraining);$("splitsButton").addEventListener("click",calculateSplits);$("hrButton").addEventListener("click",calculateHeartRate);
+$("searchRacesButton").addEventListener("click",()=>searchRaces(true));$("loadMoreRaces").addEventListener("click",loadMoreRaces);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+setDefaultDates();setLanguage("en");
+</script>
+</body>
+</html>
